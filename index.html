@@ -179,8 +179,8 @@ footer{padding:22px 20px 40px;text-align:center;font-size:13px;color:var(--mut)}
  <div class="nav">
   <a class="logo" href="#top" role="img" aria-label="Baseweight home"></a>
   <nav class="navr" aria-label="Account">
-   <a class="btn sm gh" href="#login" data-ph="login">Log in</a>
-   <a class="btn sm" href="#signup" data-ph="signup">Start free trial</a>
+   <a class="btn sm gh" href="/app/">Log in</a>
+   <a class="btn sm" href="/app/?mode=signup">Start free trial</a>
   </nav>
  </div>
 </header>
@@ -195,7 +195,7 @@ footer{padding:22px 20px 40px;text-align:center;font-size:13px;color:var(--mut)}
   <input type="email" id="jem" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" aria-label="Email address">
   <button class="btn" type="submit">Start free trial</button>
  </form>
- <p class="fine" id="jmsg" style="margin-top:10px">No card needed. 14 days free, then $27 once. Already have an account? <a href="#login" data-ph="login">Log in</a></p>
+ <p class="fine" id="jmsg" style="margin-top:10px">No card needed. 14 days free, then $27 once. Already have an account? <a href="/app/">Log in</a></p>
 
  <div class="brk" style="margin-top:34px">See it in action</div>
  <div class="shots" aria-label="Baseweight app screenshots">
@@ -264,7 +264,7 @@ footer{padding:22px 20px 40px;text-align:center;font-size:13px;color:var(--mut)}
    <h3>14 day free trial</h3>
    <div class="price">$0<small>for 14 days</small></div>
    <ul class="list"><li>Every feature unlocked</li><li>Vault, Cache and unlimited setups</li><li>Your data stays when you buy</li></ul>
-   <a class="btn" href="#signup" data-ph="signup">Sign up and start trial</a>
+   <a class="btn" href="/app/?mode=signup">Sign up and start trial</a>
    <p class="fine">No card needed.</p>
   </div>
   <div class="box">
@@ -272,10 +272,10 @@ footer{padding:22px 20px 40px;text-align:center;font-size:13px;color:var(--mut)}
    <h3>Baseweight</h3>
    <div class="price">$27<small>one time</small></div>
    <ul class="list"><li>Pay once, no subscription</li><li>30 day full refund</li><li>All future updates to this version</li><li>Works on phone and desktop browser</li></ul>
-   <a class="btn sg" href="#checkout" data-ph="checkout">Buy now</a>
+   <a class="btn sg" href="/app/?mode=signup">Buy now</a>
   </div>
  </div>
- <p class="fine">Already have an account? <a href="#login" data-ph="login">Log in</a></p>
+ <p class="fine">Already have an account? <a href="/app/">Log in</a></p>
 </section>
 
 <section aria-labelledby="h-faq">
@@ -296,7 +296,7 @@ footer{padding:22px 20px 40px;text-align:center;font-size:13px;color:var(--mut)}
  <div class="wrap">
   <h2>A lighter pack starts here.</h2>
   <p>Start the free trial and see your real base weight tonight.</p>
-  <div class="cta"><a class="btn" href="#signup" data-ph="signup">Start 14 day free trial</a></div>
+  <div class="cta"><a class="btn" href="/app/?mode=signup">Start 14 day free trial</a></div>
   <p class="fine" style="text-align:center">No card needed.</p>
  </div>
 </div>
@@ -326,17 +326,6 @@ var LINKS={login:'/app/',signup:'/app/?mode=signup',checkout:'/app/?mode=signup'
   document.getElementById('snext').onclick=function(){tr.scrollBy({left:step(),behavior:'smooth'})};
   mark();
 })();
-document.querySelectorAll('[data-ph]').forEach(function(a){
-  a.addEventListener('click',function(e){
-    var u=LINKS[a.getAttribute('data-ph')];
-    if(u){e.preventDefault();location.href=u;return}
-    e.preventDefault();
-    a.setAttribute('aria-label','Not connected yet');
-    var t=a.textContent;a.textContent='Coming soon';
-    setTimeout(function(){a.textContent=t},1600);
-  });
-});
-
 // Install banner. Android Chrome can install in one tap; iPhone and other browsers get the steps.
 var APP_URL='/app/';
 (function(){
@@ -345,12 +334,13 @@ var APP_URL='/app/';
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e});
   window.addEventListener('appinstalled',function(){ib.hidden=true});
   document.getElementById('ibtn').addEventListener('click',function(){
-    if(dp){dp.prompt();dp.userChoice.then(function(){dp=null});return}
+    if(dp){var p=dp;dp=null;try{p.prompt();p.userChoice.then(function(){},function(){})}catch(x){}return}
     var ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/Android/.test(ua),L=document.getElementById('isl');
     L.innerHTML=ios?'<li>Tap the Share button (the square with an arrow) in Safari.</li><li>Scroll down and tap Add to Home Screen.</li><li>Tap Add. The Baseweight icon appears on your home screen.</li>':and?'<li>Tap the three dot menu in Chrome.</li><li>Tap Install app or Add to Home screen.</li><li>Tap Install. The Baseweight icon appears on your home screen.</li>':'<li>Open this page on your phone.</li><li>On iPhone use Safari and Share, then Add to Home Screen.</li><li>On Android use Chrome and the menu, then Install app.</li>';
     document.getElementById('is').hidden=false;
   });
   document.getElementById('isx').addEventListener('click',function(){document.getElementById('is').hidden=true});
+  window.addEventListener('pageshow',function(e){if(e.persisted)document.getElementById('is').hidden=true});
 })();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});
 </script>
