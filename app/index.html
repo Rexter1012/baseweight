@@ -166,6 +166,7 @@ nav{border-top:1px solid var(--tk);padding:6px 0 calc(6px + env(safe-area-inset-
 .tb.trip{background:var(--pk);color:#2a2a26;border-color:var(--pk)}.tb.trip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .ttl{display:block;margin:2px 0 6px}.ttl input{font:700 26px/1.15 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.03em;padding:12px 12px}
 .tsec{margin-top:16px;padding-top:10px;border-top:1.5px solid var(--line)}.tsec>b{display:block;margin-bottom:8px;font:700 12px/1 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.pf .rl{height:1px;background:var(--tk)}
 .add.sv{margin:16px 0 8px;padding:18px 12px;font:700 22px/1 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .pp{display:grid;gap:8px}.pp .add{margin:0}
 .pt{display:flex;align-items:center;gap:10px;background:var(--bg);padding:8px 10px;--ch:9px;clip-path:polygon(var(--ch) 0,100% 0,100% calc(100% - var(--ch)),calc(100% - var(--ch)) 100%,0 100%,0 var(--ch))}
@@ -466,7 +467,7 @@ function avatar(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();
 function me(){
  if(TR){const t=tr().find(x=>x.id==TR);if(t)return tripd(t);TR=null}
  const L=tr().filter(x=>!x.draft).sort((a,b)=>(b.start||'').localeCompare(a.start||''));
- return head()+ops()+`${sh('trail','Trip history','<button class="chip on" data-addtrip="1">Add trip</button>')}<div class="card">${L.length?L.map(t=>`<button class="li" style="--c:var(--sg)" data-trip="${t.id}"><span class="t">${esc(t.name)||'Untitled trip'}</span><span class="mut">${esc(t.start)}</span></button>`).join(''):'<div class="mut">No trips yet. Add one here, or finish a trip to save it here.</div>'}</div>`}
+ return '<div class="pf">'+head()+ops()+`${sh('trail','Trip history','<button class="chip on" data-addtrip="1">Add trip</button>')}<div class="card">${L.length?L.map(t=>`<button class="li" style="--c:var(--sg)" data-trip="${t.id}"><span class="t">${esc(t.name)||'Untitled trip'}</span><span class="mut">${esc(t.start)}</span></button>`).join(''):'<div class="mut">No trips yet. Add one here, or finish a trip to save it here.</div>'}</div><button class="add sv" data-tab="base">Save</button></div>`}
 function tripd(t){const ph=t.photos||[];
  return `<button class="chip" data-back="1">‹ Profile</button>
  <div class="card" data-tr="${t.id}" style="margin-top:10px"><div class="row"><input data-t="name" placeholder="Trip name" value="${esc(t.name)}"><button class="x" data-deltrip="${t.id}" aria-label="Delete trip">✕</button></div>
