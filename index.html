@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="claude:search" content="Landing page for Baseweight, a phone app for planning backpacking gear and base weight. It explains the Vault, Cache and Base summary, shows how to install the app on a phone, shares the creator's ultralight backpacking story, and offers a 14 day free trial or a one time purchase.">
+<meta name="claude:search" content="Landing page for Baseweight, a phone app for planning backpacking gear and base weight. It explains the Vault, Cache and Base summary, explains how to install the app on a phone, shares the creator's ultralight backpacking story, and offers a 14 day free trial or a one time purchase.">
 <title>Baseweight</title>
 <meta property="og:title" content="Baseweight">
 <meta property="og:site_name" content="Baseweight">
@@ -165,9 +165,9 @@ footer{padding:22px 20px 40px;text-align:center;font-size:13px;color:var(--mut)}
 .ib img{width:38px;height:38px;display:block;border-radius:9px;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
 .ib button{font:700 14px/1 var(--fd);letter-spacing:.08em;text-transform:uppercase;background:var(--pk);color:#2a2a26;border:0;padding:9px 16px;cursor:pointer;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
 .ib[hidden]{display:none}
-.is{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.is{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px}
 .is[hidden]{display:none}
-.is .box{width:100%;max-width:480px;margin:0 0 0;padding:22px 22px 26px}
+.is .box{width:100%;max-width:400px;margin:0;padding:24px 22px 26px}
 .is ol{margin:12px 0 16px;padding-left:22px}.is li{margin:6px 0}
 .is button{font:700 16px/1 var(--fd);letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--bg);border:0;padding:12px 18px;cursor:pointer}
 </style>
@@ -241,18 +241,6 @@ footer{padding:22px 20px 40px;text-align:center;font-size:13px;color:var(--mut)}
  </div>
 </section>
 
-<section id="install" aria-labelledby="h-inst">
- <div class="brk">Install on your phone</div>
- <h2 id="h-inst" style="margin-bottom:18px">Put it on your home screen</h2>
- <p class="lead" style="margin-bottom:18px">Baseweight opens in your phone browser and installs like an app. No app store.</p>
- <div class="g2">
-  <div class="box"><h3>iPhone</h3>
-   <ol class="steps"><li>Open the Baseweight link in Safari.</li><li>Tap the Share button.</li><li>Choose Add to Home Screen.</li><li>Tap Add.</li></ol></div>
-  <div class="box"><h3>Android</h3>
-   <ol class="steps"><li>Open the Baseweight link in Chrome.</li><li>Tap the three dot menu.</li><li>Choose Install app or Add to Home screen.</li><li>Tap Install.</li></ol></div>
- </div>
-</section>
-
 <section id="story" aria-labelledby="h-story">
  <div class="brk">Why I built it</div>
  <div class="story">
@@ -293,10 +281,11 @@ footer{padding:22px 20px 40px;text-align:center;font-size:13px;color:var(--mut)}
 <section aria-labelledby="h-faq">
  <div class="brk">Questions</div>
  <h2 id="h-faq" style="margin-bottom:18px">Before you start</h2>
+ <details><summary>How do I install it on my phone?</summary><p>Baseweight opens in your phone browser and installs like an app. No app store. <b>iPhone:</b> open the link in Safari, tap the Share button, choose Add to Home Screen, then tap Add. <b>Android:</b> open the link in Chrome, tap the three dot menu, choose Install app (or Add to Home screen), then tap Install.</p></details>
  <details><summary>Do I need a card for the trial?</summary><p>No. Sign up with just an email and a password. You only pay if you decide to keep Baseweight after the 14 days.</p></details>
  <details><summary>What happens after 14 days?</summary><p>You can buy Baseweight for $27 to keep using it. Nothing is deleted if you wait.</p></details>
  <details><summary>Where is my gear data stored?</summary><p>In your account, so you can sign in on another device and see the same Vault.</p></details>
- <details><summary>Is there an app store version?</summary><p>Not yet. Install it from your browser as shown above.</p></details>
+ <details><summary>Is there an app store version?</summary><p>Not yet. Install it from your browser. The steps are in the first question above.</p></details>
  <details><summary>Can I ask for a refund?</summary><p>Yes. If Baseweight is not right for you, ask within 30 days of buying and you will get a full refund, no questions asked.</p></details>
 </section>
 
