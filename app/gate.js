@@ -5,12 +5,14 @@
   'use strict';
   var C = window.BW_CONFIG || {}, KEY = 'bwb', UIDKEY = 'bwb_uid', ANON = 'bwb_anon';
   var origSet = Storage.prototype.setItem;
-  var gate = document.getElementById('gate');
+  var gate = document.getElementById('gate'), T0 = Date.now(), SPLASH = gate.innerHTML;
   var sb = null, user = null, acct = null, uid = null, started = false;
   var lastSynced = null, pending = null, timer = null, status = 'Saved on this device', mode = 'in';
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function show(html) { document.body.classList.remove('on'); gate.hidden = false; gate.innerHTML = '<div class="gc">' + html + '</div>'; }
+  function show(html) { document.body.classList.remove('on'); gate.className = ''; gate.hidden = false; gate.innerHTML = '<div class="gc">' + html + '</div>'; }
+  function splash() { if (gate.classList.contains('bs')) return; document.body.classList.remove('on'); gate.className = 'bs'; gate.hidden = false; gate.innerHTML = SPLASH; }
+  function hold() { var r = 2000 - (Date.now() - T0); return r > 0 ? new Promise(function (res) { setTimeout(res, r); }) : Promise.resolve(); }
   function head(title, sub) { return '<div class="gl" role="img" aria-label="Baseweight"></div><h2 class="gt">' + esc(title) + '</h2>' + (sub ? '<div class="mut gs">' + sub + '</div>' : ''); }
   function msg(t, bad) { var m = gate.querySelector('.gm'); if (m) { m.textContent = t || ''; m.style.color = bad ? 'var(--bad)' : 'var(--mut)'; } }
   function busy(on) { var b = gate.querySelector('[data-go]'); if (b) { b.disabled = on; b.style.opacity = on ? .6 : 1; } }
@@ -102,7 +104,7 @@
   // ---------- sign in flow ----------
   async function proceed(session) {
     user = session.user; uid = user.id;
-    show(head('Loading your gear...'));
+    splash();
     var a, d;
     try {
       a = await sb.from('accounts').select('trial_ends_at,paid').eq('user_id', uid).maybeSingle();
@@ -130,7 +132,7 @@
 
   function start() {
     if (started) return; started = true;
-    gate.hidden = true; gate.innerHTML = '';
+    gate.hidden = true; gate.className = ''; gate.innerHTML = '';
     document.body.classList.add('on');
     trialBar();
     var s = document.createElement('script'); s.textContent = document.getElementById('appjs').textContent; document.body.appendChild(s);
@@ -206,6 +208,7 @@
     });
     if (/type=recovery/.test(location.hash)) return resetScreen();
     var s = await sb.auth.getSession();
+    await hold();
     if (s.data && s.data.session) return proceed(s.data.session);
     authScreen(q.get('mode') === 'signup' ? 'up' : 'in');
     var em = q.get('email');
