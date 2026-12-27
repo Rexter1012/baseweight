@@ -208,6 +208,8 @@
     var s = await sb.auth.getSession();
     if (s.data && s.data.session) return proceed(s.data.session);
     authScreen(q.get('mode') === 'signup' ? 'up' : 'in');
+    var em = q.get('email');
+    if (em) { var ei = gate.querySelector('#ge'), pi = gate.querySelector('#gp'); if (ei) { ei.value = em; if (pi) pi.focus(); } }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
