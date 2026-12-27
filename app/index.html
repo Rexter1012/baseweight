@@ -183,11 +183,12 @@ textarea[data-imp]{width:100%}
 body:not(.on)>*:not(#gate):not(script):not(style){display:none!important}
 #gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
 #gate[hidden]{display:none}
-#gate.bs{position:fixed;inset:0;z-index:9999;flex-direction:column;gap:26px;background:#2a2a26;color:#f5f4ec}
-.bs .mk{width:min(230px,60vw);height:auto;display:block}
-.bs .bt{font:700 18px/1 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#f5f4ec}
-.bs .bb{width:min(190px,50vw);height:5px;background:rgba(255,255,255,.16);border-radius:3px;overflow:hidden}
+#gate.bs{position:fixed;inset:0;z-index:9999;display:block;padding:0;background:#2a2a26;color:#f5f4ec}
+.bs .mk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:104px;height:auto;display:block}
+.bs .bt{position:absolute;left:0;right:0;top:calc(50% + 66px);text-align:center;font:700 16px/1 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#f5f4ec;opacity:0;animation:bsi .5s .15s ease forwards}
+.bs .bb{position:absolute;left:50%;top:calc(50% + 94px);transform:translateX(-50%);width:min(170px,46vw);height:5px;background:rgba(255,255,255,.16);border-radius:3px;overflow:hidden;opacity:0;animation:bsi .5s .15s ease forwards}
 .bs .bb i{display:block;height:100%;width:0;background:#f6bf96;border-radius:3px;animation:bsf 2s cubic-bezier(.3,.55,.35,1) forwards}
+@keyframes bsi{to{opacity:1}}
 @keyframes bsf{to{width:100%}}
 .gc{width:100%;max-width:380px}
 #gate .gl{cursor:default;margin:0 auto 14px;width:230px;max-width:80%}
