@@ -79,3 +79,9 @@ create trigger on_auth_user_created after insert on auth.users
 insert into public.accounts (user_id)
   select id from auth.users
   on conflict do nothing;
+
+-- 8. Let signed-in people reach the tables (the security rules above still limit them to their own rows).
+grant usage on schema public to anon, authenticated;
+grant select on public.accounts to authenticated;
+grant select, insert, update on public.user_data to authenticated;
+grant execute on function public.has_access(uuid) to authenticated;
