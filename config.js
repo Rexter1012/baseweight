@@ -2,7 +2,7 @@
 // security rules set up by supabase/schema.sql. Never put a service_role key or a secret here.
 window.BW_CONFIG = {
   supabaseUrl: 'https://zxbbgsfwlgxiarcwukhg.supabase.co',
-  supabaseAnonKey: 'PASTE_ANON_KEY_HERE',
+  supabaseAnonKey: 'sb_publishable_uG61EvHG-BnAjwRyVypLpQ_IpriMC2Q',
   // Stripe Payment Link or other checkout URL. Leave blank until payments are set up.
   checkoutUrl: ''
 };
