@@ -66,11 +66,12 @@ section{padding:56px 0 0}
 .join input{flex:1 1 220px;min-width:0;min-height:46px;padding:0 14px;font:500 17px var(--fb);color:var(--ink);background:var(--card);border:1px solid var(--tk);border-radius:0}
 .join input:focus{outline:2px solid var(--ink);outline-offset:1px}
 .join input[aria-invalid=true]{border-color:#c2452d}
-.shots{margin-top:34px}
+.shots{margin-top:16px}
 .strack{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 6px;-webkit-overflow-scrolling:touch}
 .strack::-webkit-scrollbar{display:none}
 .shot{flex:0 0 min(64vw,250px);margin:0;scroll-snap-align:start}
-.shot img{display:block;width:100%;height:auto;border:1px solid var(--tk);--ch:14px;clip-path:polygon(var(--ch) 0,100% 0,100% calc(100% - var(--ch)),calc(100% - var(--ch)) 100%,0 100%,0 var(--ch))}
+.shot .fr{display:block;padding:1px;background:var(--tk);--ch:14px;clip-path:polygon(var(--ch) 0,100% 0,100% calc(100% - var(--ch)),calc(100% - var(--ch)) 100%,0 100%,0 var(--ch))}
+.shot img{display:block;width:100%;height:auto;--ch:13.4px;clip-path:polygon(var(--ch) 0,100% 0,100% calc(100% - var(--ch)),calc(100% - var(--ch)) 100%,0 100%,0 var(--ch))}
 .shot figcaption{margin-top:10px;font-size:14px;line-height:1.3;color:var(--mut)}
 .shot figcaption b{display:block;font:700 19px/1.1 var(--fd);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:3px}
 .sctl{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}
@@ -183,13 +184,14 @@ footer{padding:22px 20px 40px;text-align:center;font-size:13px;color:var(--mut)}
  </form>
  <p class="fine" id="jmsg" style="margin-top:10px">No card needed. 14 days free, then $27 once. Already have an account? <a href="#login" data-ph="login">Log in</a></p>
 
+ <div class="brk" style="margin-top:34px">See it in action</div>
  <div class="shots" aria-label="Baseweight app screenshots">
   <div class="strack" id="strack" tabindex="0">
-   <figure class="shot"><img src="/shots/base.jpg" width="540" height="1170" alt="Baseweight Base screen" loading="lazy" decoding="async"><figcaption><b>Base</b>Your base weight, total pack and category breakdown in one place.</figcaption></figure>
-   <figure class="shot"><img src="/shots/vault.jpg" width="540" height="1170" alt="Baseweight The Vault screen" loading="lazy" decoding="async"><figcaption><b>The Vault</b>Your whole gear library. Check what is coming on this trip.</figcaption></figure>
-   <figure class="shot"><img src="/shots/cache.jpg" width="540" height="1170" alt="Baseweight The Cache screen" loading="lazy" decoding="async"><figcaption><b>The Cache</b>Food and fuel with calories, fuel left and stock on hand.</figcaption></figure>
-   <figure class="shot"><img src="/shots/trip.jpg" width="540" height="1170" alt="Baseweight Trip planner screen" loading="lazy" decoding="async"><figcaption><b>Trip planner</b>Plan where, when and who. Share the plan with anyone.</figcaption></figure>
-   <figure class="shot"><img src="/shots/guidelines.jpg" width="540" height="1170" alt="Baseweight Ultralight guidelines screen" loading="lazy" decoding="async"><figcaption><b>Ultralight guidelines</b>See where your pack lands, from super ultralight to traditional.</figcaption></figure>
+   <figure class="shot"><span class="fr"><img src="/shots/base.jpg" width="540" height="1170" alt="Baseweight Base screen" loading="lazy" decoding="async"></span><figcaption><b>Base</b>Your base weight, total pack and category breakdown in one place.</figcaption></figure>
+   <figure class="shot"><span class="fr"><img src="/shots/vault.jpg" width="540" height="1170" alt="Baseweight The Vault screen" loading="lazy" decoding="async"></span><figcaption><b>The Vault</b>Your whole gear library. Check what is coming on this trip.</figcaption></figure>
+   <figure class="shot"><span class="fr"><img src="/shots/cache.jpg" width="540" height="1170" alt="Baseweight The Cache screen" loading="lazy" decoding="async"></span><figcaption><b>The Cache</b>Food and fuel with calories, fuel left and stock on hand.</figcaption></figure>
+   <figure class="shot"><span class="fr"><img src="/shots/trip.jpg" width="540" height="1170" alt="Baseweight Trip planner screen" loading="lazy" decoding="async"></span><figcaption><b>Trip planner</b>Plan where, when and who. Share the plan with anyone.</figcaption></figure>
+   <figure class="shot"><span class="fr"><img src="/shots/guidelines.jpg" width="540" height="1170" alt="Baseweight Ultralight guidelines screen" loading="lazy" decoding="async"></span><figcaption><b>Ultralight guidelines</b>See where your pack lands, from super ultralight to traditional.</figcaption></figure>
   </div>
   <div class="sctl"><button type="button" id="sprev" aria-label="Previous screenshot">‹</button><span id="sdots" aria-hidden="true"></span><button type="button" id="snext" aria-label="Next screenshot">›</button></div>
  </div>
