@@ -3,7 +3,7 @@
 Ultralight gear tracker. Plain HTML and JavaScript, no build step.
 
 - `index.html` is the splash page (home).
-- `app/index.html` is the app. `app/gate.js` handles sign-in, cloud saving and the 7-day trial.
+- `app/index.html` is the app. `app/gate.js` handles sign-in, cloud saving and the 14-day trial.
 - `config.js` holds the public Supabase settings.
 - `supabase/schema.sql` creates the database tables and security rules.
 - `vendor/supabase.js` is the Supabase browser library, kept in the repo so the site does not depend on a CDN.

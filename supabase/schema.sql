@@ -4,7 +4,7 @@
 -- 1. One row per person: trial end date and whether they have paid.
 create table if not exists public.accounts (
   user_id       uuid primary key references auth.users(id) on delete cascade,
-  trial_ends_at timestamptz not null default (now() + interval '7 days'),
+  trial_ends_at timestamptz not null default (now() + interval '14 days'),
   paid          boolean not null default false,
   paid_at       timestamptz,
   created_at    timestamptz not null default now()
@@ -63,7 +63,7 @@ drop trigger if exists user_data_touch on public.user_data;
 create trigger user_data_touch before insert or update on public.user_data
   for each row execute function public.touch_user_data();
 
--- 6. Start the 7-day trial automatically when someone signs up.
+-- 6. Start the 14-day trial automatically when someone signs up.
 create or replace function public.handle_new_user()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin

@@ -19,7 +19,7 @@
   function authScreen(m) {
     mode = m || mode;
     var up = mode === 'up';
-    show(head(up ? 'Start your free trial' : 'Welcome back', up ? '7 days free. No card needed.' : 'Log in to open your gear.') +
+    show(head(up ? 'Start your free trial' : 'Welcome back', up ? '14 days free. No card needed.' : 'Log in to open your gear.') +
       '<div class="card" style="margin-top:14px"><div class="acs"><button class="chip ' + (up ? 'on' : '') + '" data-m="up">Sign up</button><button class="chip ' + (up ? '' : 'on') + '" data-m="in">Log in</button></div>' +
       '<form id="af" novalidate><div class="g" style="grid-template-columns:1fr"><label>Email<input id="ge" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"></label>' +
       '<label>Password<input id="gp" type="password" autocomplete="' + (up ? 'new-password' : 'current-password') + '" placeholder="' + (up ? 'At least 8 characters' : 'Your password') + '"></label></div>' +
