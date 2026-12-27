@@ -91,8 +91,14 @@
     show(head('Your free trial has ended', 'Your gear is safe. Unlock Baseweight once, for $27, to keep using it.') +
       '<div class="card" style="margin-top:14px">' +
       (url ? '<a class="add sv" style="display:block;text-align:center;text-decoration:none" href="' + esc(url) + '">Unlock for $27</a>' : '<div class="mut">Payments are not open yet. Check back soon.</div>') +
-      '<button class="gk" data-exp="1">Download my data</button><button class="gk" data-out="1">Log out</button></div>');
+      '<button class="gk" data-exp="1">Download my data</button><button class="gk" data-out="1">Log out</button></div>' +
+      '<div class="mut" style="margin-top:12px;text-align:center">We keep your gear until you delete your account.<br><button class="gk" data-del="1" style="margin-top:4px">Delete my account</button></div><div class="gm mut" style="text-align:center;min-height:18px;margin-top:6px"></div>');
     gate.querySelector('[data-exp]').onclick = function () { download(cloud || {}); };
+    var dl = gate.querySelector('[data-del]');
+    dl.onclick = async function () {
+      if (!dl.dataset.arm) { dl.dataset.arm = '1'; dl.textContent = 'You sure? This cannot be undone.'; dl.style.color = 'var(--bad)'; setTimeout(function () { dl.dataset.arm = ''; dl.textContent = 'Delete my account'; dl.style.color = ''; }, 4000); return; }
+      dl.disabled = true; var m = await deleteAccount(); dl.disabled = false; dl.dataset.arm = ''; dl.textContent = 'Delete my account'; dl.style.color = ''; if (m) msg(m, 1);
+    };
     gate.querySelector('[data-out]').onclick = logout;
   }
   function download(obj) {
@@ -184,6 +190,15 @@
     localStorage.removeItem(KEY); localStorage.removeItem(UIDKEY); localStorage.removeItem(ANON);
     location.href = '/app/';
   }
+  async function deleteAccount() {
+    var r = await sb.rpc('delete_my_account');
+    if (r.error) return /could not find|schema cache|does not exist/i.test(r.error.message || '') ? 'Account deletion is not switched on yet. Email us and we will delete it for you.' : friendly(r.error);
+    pending = null; clearTimeout(timer); started = false;
+    try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {}
+    localStorage.removeItem(KEY); localStorage.removeItem(UIDKEY); localStorage.removeItem(ANON);
+    location.href = '/';
+    return '';
+  }
   async function exportData() {
     var r = await sb.from('user_data').select('data').eq('user_id', uid).maybeSingle();
     download(r.data ? r.data.data : JSON.parse(localStorage.getItem(KEY) || '{}'));
@@ -191,7 +206,7 @@
 
   window.BW = {
     get email() { return user && user.email; }, get paid() { return acct && acct.paid; }, get daysLeft() { return acct ? daysLeft() : 0; },
-    get status() { return status; }, checkoutUrl: function () { return checkoutUrl(); }, logout: logout, exportData: exportData, flush: flush
+    get status() { return status; }, checkoutUrl: function () { return checkoutUrl(); }, logout: logout, exportData: exportData, deleteAccount: deleteAccount, flush: flush
   };
 
   // ---------- boot ----------
