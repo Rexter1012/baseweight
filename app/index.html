@@ -765,7 +765,7 @@ function closeDD(){document.querySelectorAll('.ddl').forEach(x=>x.remove());docu
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.dd,.ddl'))closeDD()});
 addEventListener('scroll',e=>{if(!e.target.closest||!e.target.closest('.ddl'))closeDD()},true);
 try{new MutationObserver(enhDD).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})}catch(e){}enhDD();
-function R(){const cs=[...document.querySelectorAll('#app .chips')].map(e=>e.scrollLeft);R1();navsync();const ce=document.querySelectorAll('#app .chips');if(ce.length===cs.length)ce.forEach((e,i)=>{if(cs[i])e.scrollLeft=cs[i]})}
+function R(){const cs=[...document.querySelectorAll('#app .chips')].map(e=>e.scrollLeft);R1();navsync();const ce=document.querySelectorAll('#app .chips');if(ce.length===cs.length)ce.forEach((e,i)=>{if(cs[i])e.scrollLeft=cs[i]});if(S.askShare&&!document.getElementById('aisheet')&&!Object.values(OPEN).some(Boolean))setTimeout(shareAskPop,400)}
 /* ---- Meal plan ---- */
 let MD=0;
 const MSL={b:'Breakfast',l:'Lunch',d:'Dinner',ds:'Dessert',dr:'Drink',sn:'Hiking snacks',el:'Electrolytes'};
@@ -821,8 +821,11 @@ function mpPick(k,key){closeAI();const d=mpDays()[k],o=document.createElement('d
   o.querySelector('.aic').onclick=closeAI;o.querySelectorAll('.aiopt').forEach(b=>b.onclick=()=>{const i=mpItem(+b.dataset.i);if(!i||mpLeft(i)<=0)return;const e=a.find(x=>x.id===i.id);if(e)e.q++;else a.push({id:i.id,q:1});save();draw();R()})};draw()}
 const SURL=/^\/app/.test(location.pathname)?location.origin+'/':'https://baseweight-puce.vercel.app/',SMSG='I use Baseweight to track my ultralight pack weight and plan trips. Take a look:';
 Object.assign(IC,{share:'<path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>'});
-function shareAsk(){return S.askShare?`<div class="card shk"><b>Know a hiker who'd love Baseweight?</b><p class="mut" style="margin:2px 0 8px">Send a friend the link.</p><div style="display:flex;gap:8px;align-items:center"><button class="add sv" style="flex:1;margin:0" data-share="1">Share Baseweight</button><button class="chip" data-shareno="1">Not now</button></div></div>`:''}
-const shareAskLib=()=>Object.values(OPEN).some(Boolean)?'':shareAsk();
+function shareAsk(){return ''}
+const shareAskLib=()=>'';
+function shareAskPop(){if(!S.askShare||document.getElementById('aisheet')||Object.values(OPEN).some(Boolean))return;S.askShare=0;save();const o=document.createElement('div');o.id='aisheet';
+o.innerHTML=`<div class="aib"><div class="aih">${ic('share',20)}Share Baseweight</div><p style="font-weight:700;font-size:17px;margin-bottom:4px">Know a hiker who'd love Baseweight?</p><p>Send a friend the link. Most messaging apps show a preview card with it.</p><button class="add sv" type="button" id="shy" style="width:100%;margin:6px 0 0">Share Baseweight</button><button class="aic" type="button" style="margin-top:10px">Not now</button></div>`;
+document.body.appendChild(o);o.onclick=e=>{if(e.target===o)closeAI()};o.querySelector('.aic').onclick=closeAI;o.querySelector('#shy').onclick=()=>{closeAI();shareSheet()}}
 function shareCopy(t){try{if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t)}catch(x){}return new Promise((ok,no)=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')?ok():no()}catch(x){no()}a.remove()})}
 function shareSheet(){closeAI();if(S.askShare){S.askShare=0;save();R()}const o=document.createElement('div');o.id='aisheet';
 o.innerHTML=`<div class="aib"><div class="aih">${ic('share',20)}Share Baseweight</div><p>Send a friend the link. Most messaging apps show a preview card with it.</p>${navigator.share?'<button class="add sv" type="button" id="shn" style="width:100%;margin:0 0 8px">Share...</button>':''}<button class="add sv alt" type="button" id="shc" style="width:100%;margin:0">Copy link</button><div class="aior">or send it to someone</div><div class="aisr" style="margin-top:12px"><input id="shto" type="text" inputmode="email" placeholder="Phone number or email" autocomplete="off" aria-label="Phone number or email"></div><button class="add sv" type="button" id="shs" style="width:100%;margin:8px 0 0">Open message</button><p class="aid" id="shm" style="margin:8px 0 0">Opens your Messages or Mail app with the text ready to send.</p><button class="aic" type="button">Close</button></div>`;
