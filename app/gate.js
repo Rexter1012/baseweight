@@ -96,7 +96,7 @@
     gate.querySelector('[data-exp]').onclick = function () { download(cloud || {}); };
     var dl = gate.querySelector('[data-del]');
     dl.onclick = async function () {
-      if (!dl.dataset.arm) { dl.dataset.arm = '1'; dl.textContent = 'You sure? This cannot be undone.'; dl.style.color = 'var(--bad)'; setTimeout(function () { dl.dataset.arm = ''; dl.textContent = 'Delete my account'; dl.style.color = ''; }, 4000); return; }
+      if (!dl.dataset.arm) { dl.dataset.arm = '1'; dl.innerHTML = 'You sure?<br><small>This cannot be undone.</small>'; dl.style.color = 'var(--bad)'; setTimeout(function () { dl.dataset.arm = ''; dl.textContent = 'Delete my account'; dl.style.color = ''; }, 4000); return; }
       dl.disabled = true; var m = await deleteAccount(); dl.disabled = false; dl.dataset.arm = ''; dl.textContent = 'Delete my account'; dl.style.color = ''; if (m) msg(m, 1);
     };
     gate.querySelector('[data-out]').onclick = logout;
