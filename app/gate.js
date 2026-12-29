@@ -90,7 +90,7 @@
     var url = checkoutUrl();
     show(head('Your free trial has ended', 'Your gear is safe. Unlock Baseweight once, for $27, to keep using it.') +
       '<div class="card" style="margin-top:14px">' +
-      (url ? '<a class="add sv" style="display:block;text-align:center;text-decoration:none" href="' + esc(url) + '">Unlock for $27</a>' : '<div class="mut">Payments are not open yet. Check back soon.</div>') +
+      (url ? '<a class="add sv unl" style="display:block;text-align:center;text-decoration:none" href="' + esc(url) + '">Unlock for $27</a>' : '<div class="mut">Payments are not open yet. Check back soon.</div>') +
       '<button class="gk" data-exp="1">Download my data</button><button class="gk" data-out="1">Log out</button></div>' +
       '<div class="mut" style="margin-top:12px;text-align:center">We keep your gear until you delete your account.<br><button class="gk" data-del="1" style="margin-top:4px">Delete my account</button></div><div class="gm mut" style="text-align:center;min-height:18px;margin-top:6px"></div>');
     gate.querySelector('[data-exp]').onclick = function () { download(cloud || {}); };
