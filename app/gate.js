@@ -152,7 +152,7 @@
     var bar = document.getElementById('trialbar'); if (!bar || acct.paid) return;
     var n = daysLeft(), url = checkoutUrl();
     bar.hidden = false;
-    bar.innerHTML = '<span>Free trial: ' + n + (n === 1 ? ' day' : ' days') + ' left</span>' + (url ? '<a href="' + esc(url) + '">Unlock for $27</a>' : '');
+    bar.innerHTML = '<button type="button" class="tb" data-tbacct="1" aria-label="Open your account">Free trial: ' + n + (n === 1 ? ' day' : ' days') + ' left<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>' + (url ? '<a href="' + esc(url) + '">Unlock for $27</a>' : '');
   }
 
   // ---------- cloud saving ----------
