@@ -82,7 +82,7 @@ textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);borde
 .rl{flex:1;height:1px;background:var(--line)}
 .ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#2a2a26}
 a.map{display:block;margin:8px 0;color:var(--ok);font-weight:600}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ok);outline-offset:1px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #f6bf96;outline-offset:1px}
 /* premium theme (off)
 :root{--bg:#eef0ed;--card:#fff;--ink:#141618;--mut:#666b72;--line:rgba(20,22,24,.09);--acc:#0e9f60;--acct:#0b7a4a;--ok:#0e9f60;--bad:#d4493b;--nav:rgba(255,255,255,.88);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161719;--card:#232427;--ink:#f1f2ef;--mut:#9b9ea5;--line:rgba(255,255,255,.08);--acc:#12b76a;--acct:#3ddc97;--ok:#3ddc97;--bad:#ff7a6b;--nav:rgba(36,37,40,.88);color-scheme:dark}}
@@ -314,7 +314,6 @@ button.lnk::after,button.lnk::before{display:none}
 .gp{display:inline-block;color:#fff;font-weight:700;font-size:13px;letter-spacing:.02em;line-height:1;padding:6px 12px;border-radius:999px;border:2px solid #e8dcc4;box-shadow:0 1px 0 rgba(0,0,0,.12)}
 .gp.ok{background:#3f7d4e}
 .gp.bad{background:#c2452d}
-.card.o input:focus-visible,.card.o select:focus-visible{outline-color:#f6bf96}
 .card .aiadd{grid-column:span 2;align-self:end;width:100%;height:42px;margin:0;padding:0;display:flex;align-items:center;justify-content:center;gap:7px;background:#f6bf96;border:0;color:#2a2a26;font-weight:700;font-size:16px}
 .card .aiadd::after{display:none}
 .aitg{display:inline-block;margin:0 0 0 8px;background:#f6bf96;color:#2a2a26;font:700 10px/1 Barlow,sans-serif;letter-spacing:.06em;padding:3px 8px;border:0;border-radius:999px;vertical-align:1px;cursor:pointer;clip-path:none}
@@ -338,7 +337,7 @@ button.lnk::after,button.lnk::before{display:none}
 #aisheet p{margin:0 0 10px;font-size:15px;line-height:1.35}
 #aisheet .aid{font-size:13px;color:#6b6a5e}
 #aisheet .aibt{display:flex;gap:10px;margin:14px 0 10px}
-#aisheet .aiph{flex:1;text-align:center;padding:13px 6px;background:#fff;border:2px solid #e1dfd0;font-weight:700;font-size:15px;cursor:pointer}
+#aisheet .aiph{color:#2a2a26;flex:1;text-align:center;padding:13px 6px;background:#fff;border:2px solid #e1dfd0;font-weight:700;font-size:15px;cursor:pointer}
 #aisheet .aiph.pk{background:#f6bf96;border-color:#2a2a26}
 #aisheet .aic{display:block;margin:0 auto;background:none;border:0;color:#6b6a5e;font:600 14px Barlow,sans-serif;padding:6px 12px;cursor:pointer;clip-path:none}
 #aisheet .aic::after{display:none}
@@ -770,7 +769,7 @@ document.addEventListener('click',e=>{if(LP===2){LP=0;return}if(EDIT&&!e.target.
  else if(d.fin){S.tab='finish';mkDraft();save();R();scrollTo(0,0)}
  else if(d.finback){S.tab='trip';R();scrollTo(0,0)}
  else if(d.finsave){const t=tr().find(x=>x.id==S.act.fid)||mkDraft(),f=S.act.from,pl=PPL().filter(x=>x.name);usedList().forEach(i=>{i.inv=Math.max(0,+i.inv-Math.max(0,usedV(t,i)||0))});if(pl.length){t.who=pl.filter(x=>x.went!==false).map(x=>x.name).join(', ');t.people=pl.map(x=>({name:x.name,contact:x.contact||'',went:x.went!==false}))}if(f&&S.act.upd&&!LK(f))S.items.forEach(i=>{const a=i.profs,k=a.indexOf(f),h=S.act.chk.includes(i.id);if(h&&k<0)a.push(f);if(!h&&k>=0)a.splice(k,1)});delete t.draft;S.cur=f||S.order[0];S.act=null;S.trip={};FIN=0;TR=null;S.tab='me';save();R();scrollTo(0,0)}
- else if(d.add){const id=Date.now();OPEN[id]=1;NEWID=id;const F=FLT[d.add],cl=S.cats[d.add],dc=F.size===1&&cl.some(c=>c.n===[...F][0])?[...F][0]:'Other';F.clear();S.items.push({id,kind:d.add,name:'',w:'',u:'g',q:'',cat:dc,type:'Pack',cal:'',profs:[]});save();R();const el=document.querySelector('[data-n="'+(S.items.length-1)+'"]');if(el){el.scrollIntoView({block:'nearest'});el.querySelector('[data-f="name"]').focus()}}
+ else if(d.add){const id=Date.now();OPEN[id]=1;NEWID=id;const F=FLT[d.add],cl=S.cats[d.add],dc=F.size===1&&cl.some(c=>c.n===[...F][0])?[...F][0]:'Other';F.clear();S.items.push({id,kind:d.add,name:'',w:'',u:'g',q:'',cat:dc,type:'Pack',cal:'',profs:[]});save();R();const el=document.querySelector('[data-n="'+(S.items.length-1)+'"]');if(el){el.scrollIntoView({block:'nearest'})}}
  else if(d.del&&S.items[+d.del]&&(S.items[+d.del].profs||[]).some(LK)){lockMsg('That item is in a locked pack ('+S.items[+d.del].profs.filter(LK).map(pn).join(', ')+').','Unlock it first.')}else if(d.del){if(d.arm){S.items.splice(+d.del,1);save();R()}else{b.dataset.arm='1';b.textContent='Delete?';setTimeout(()=>{b.dataset.arm='';b.textContent='✕'},2500)}}
  else if(d.done){commit();KEEP=0}
  else if(d.delsetup){if(d.arm){const id=d.delsetup;S.order=S.order.filter(x=>x!==id);P.splice(0,P.length,...S.order);S.items.forEach(i=>{i.profs=i.profs.filter(x=>x!==id)});delete S.names[id];delete S.targets[id];if(S.locked)delete S.locked[id];if(S.cur===id)S.cur=S.order[0];if(S.act&&S.act.from===id)S.act.from=S.order[0];EDIT=null;save();R()}else{const o=b.innerHTML;b.dataset.arm='1';b.classList.add('warn');b.textContent='You sure?';setTimeout(()=>{b.dataset.arm='';b.classList.remove('warn');b.innerHTML=o},3500)}}
