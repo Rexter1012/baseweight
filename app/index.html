@@ -324,7 +324,7 @@ button.lnk::after,button.lnk::before{display:none}
 .g label:has(.aitg) input{padding-right:48px;padding-left:10px}
 #aisheet .aib{max-height:88vh;overflow:auto}
 #aisheet .aisr input{width:100%;box-sizing:border-box;height:42px;padding:0 12px;border:1.5px solid #e1dfd0;border-radius:10px;background:#fff;font:500 16px Barlow,sans-serif;color:#2a2a26}
-#aisheet .aires{margin:8px 0 0}
+#aisheet .aires{margin:8px 0 0;max-height:min(250px,34vh);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #aisheet .aiopt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #e1dfd0;border-radius:10px;padding:9px 12px;margin:0 0 6px;color:#2a2a26;clip-path:none;font:500 14px Barlow,sans-serif}
 #aisheet .aiopt::after{display:none}
 #aisheet .aiopt b{display:block;font-size:15px}
@@ -518,6 +518,10 @@ const AICAT=[
 {k:'gear',n:'Helinox Chair Zero',b:'Helinox',v:'Regular',w:17,u:'oz',c:'Other'},
 {k:'gear',n:'Helinox Chair One',b:'Helinox',v:'Regular',w:30,u:'oz',c:'Other'},
 {k:'gear',n:'Helinox Ground Chair',b:'Helinox',v:'Regular',w:26,u:'oz',c:'Other'},
+{k:'gear',n:'Helinox Chair Zero',b:'Helinox',v:'Large',w:20,u:'oz',c:'Other'},
+{k:'gear',n:'Helinox Chair One',b:'Helinox',v:'XL',w:36,u:'oz',c:'Other'},
+{k:'gear',n:'Helinox Sunset Chair',b:'Helinox',v:'Regular',w:48,u:'oz',c:'Other'},
+{k:'gear',n:'Helinox Chair Zero',b:'Helinox',v:'Regular, 2022 model',w:18,u:'oz',c:'Other'},
 {k:'gear',n:'Zpacks Duplex Tent',b:'Zpacks',v:'1P to 2P',w:19,u:'oz',c:'Shelter'},
 {k:'gear',n:'Sawyer Squeeze Water Filter',b:'Sawyer',v:'Standard',w:3,u:'oz',c:'Kitchen'},
 {k:'gear',n:'MSR PocketRocket 2 Stove',b:'MSR',v:'Standard',w:2.6,u:'oz',c:'Kitchen'},
@@ -528,7 +532,7 @@ const AICAT=[
 {k:'cache',n:'Jetboil Jetpower Fuel',b:'Jetboil',v:'100 g canister',w:7.4,u:'oz',c:'Fuel'}];
 const aiNorm=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean);
 const aiLev=(a,b)=>{const m=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<=b.length;j++)m[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length]};
-function aiFind(q,kind){const qt=aiNorm(q);if(!qt.length)return[];return AICAT.filter(x=>x.k===kind).map(x=>{const nt=aiNorm(x.n+' '+x.b);let sc=0;for(const t of qt){if(nt.some(w=>w.startsWith(t)||w.includes(t)&&t.length>2))sc+=2;else if(t.length>=4&&nt.some(w=>aiLev(t,w.slice(0,t.length+1))<=2))sc+=1;else return null}return[sc,x]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,4).map(r=>r[1])}
+function aiFind(q,kind){const qt=aiNorm(q);if(!qt.length)return[];return AICAT.filter(x=>x.k===kind).map(x=>{const nt=aiNorm(x.n+' '+x.b);let sc=0;for(const t of qt){if(nt.some(w=>w.startsWith(t)||w.includes(t)&&t.length>2))sc+=2;else if(t.length>=4&&nt.some(w=>aiLev(t,w.slice(0,t.length+1))<=2))sc+=1;else return null}return[sc,x]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,30).map(r=>r[1])}
 function aiApply(i,dm){const k=i.kind==='cache';i.name=dm.n;i.w=dm.w;i.u=dm.u;if(k&&dm.cal)i.cal=dm.cal;if(S.cats[i.kind].some(c=>c.n===dm.c))i.cat=dm.c;
 AIT={id:i.id,w:1};if(k&&dm.cal)AIT.cal=1;OPEN[i.id]=1;save();closeAI();R();
 const ix=S.items.indexOf(i),el=document.querySelector('[data-n="'+ix+'"]');if(el){const r=el.getBoundingClientRect();if(r.top<90||r.top>innerHeight*.55)scrollTo({top:scrollY+r.top-100})}}
@@ -537,7 +541,7 @@ o.innerHTML=`<div class="aib"><div class="aih">${AISV}Add with AI</div><p>Search
 document.body.appendChild(o);o.onclick=e=>{if(e.target===o)closeAI()};o.querySelector('.aic').onclick=closeAI;
 const inp=o.querySelector('.aisr input'),res=o.querySelector('.aires');
 inp.oninput=()=>{const q=inp.value.trim();if(q.length<2){res.innerHTML='';return}const f=aiFind(q,i.kind);
-res.innerHTML=f.length?f.map((x,j)=>`<button type="button" class="aiopt" data-j="${j}"><b>${esc(x.n)}</b><span>${esc(x.b)} \u00b7 ${esc(x.v)} \u00b7 ${x.w} ${x.u}${x.cal?' \u00b7 '+x.cal+' cal':''}</span></button>`).join(''):`<div class="aid" style="margin:8px 0">No sample matches in preview.</div>`;
+res.innerHTML=(f.length>3?`<div class="aid" style="margin:0 0 6px">${f.length} matches. Scroll for more.</div>`:'')+(f.length?f.map((x,j)=>`<button type="button" class="aiopt" data-j="${j}"><b>${esc(x.n)}</b><span>${esc(x.b)} \u00b7 ${esc(x.v)} \u00b7 ${x.w} ${x.u}${x.cal?' \u00b7 '+x.cal+' cal':''}</span></button>`).join(''):`<div class="aid" style="margin:8px 0">No sample matches in preview.</div>`);
 res.querySelectorAll('.aiopt').forEach(bt=>bt.onclick=()=>aiApply(i,f[+bt.dataset.j]))};
 o.querySelectorAll('input[type=file]').forEach(f=>f.onchange=()=>{if(!f.files[0])return;f.value='';o.querySelector('.aib').innerHTML=`<div class="aih">${AISV}Reading photo</div><div class="ailb"><i></i></div><p class="aid">One moment...</p>`;
 setTimeout(()=>aiApply(i,k?AICAT.find(x=>x.n==='Mountain House Chicken Fried Rice'):AICAT.find(x=>x.n==='Zpacks Duplex Tent')),1400)})}
