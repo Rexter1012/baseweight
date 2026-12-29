@@ -354,7 +354,7 @@ S=Object.assign({items:[],cur:'Summer',tab:'base',trip:{days:3,style:'Ultralight
 const save=()=>{try{localStorage.setItem('bwb',JSON.stringify(S))}catch(e){}};
 S.items.forEach((i,k)=>{i.id=i.id||Date.now()+k});
 document.documentElement.dataset.theme=S.theme||'';
-if(!S.names&&!(S.items||[]).length){S.names={p1:'Essentials',p2:'Winter'};S.order=['p1','p2'];S.cur='p1';S.seed4=1;S.seed5=1;S.seed6=1;save()}
+if(!S.names&&!(S.items||[]).length){S.names={p1:'Essentials',p2:'Winter'};S.order=['p1','p2'];S.cur='p1';S.seed4=1;S.seed5=1;S.seed6=1;S.col={};[...CATS.map(n=>'gear|'+n),...['Fuel','Expendables','Rations','Other'].map(n=>'cache|'+n)].forEach(k=>S.col[k]=1);save()}
 if(!S.names){const M={Summer:'p1',Winter:'p2',Alpine:'p3'};S.names={p1:'Summer',p2:'Winter',p3:'Custom',p4:'Custom'};S.items.forEach(i=>{i.profs=[...new Set((i.profs||[]).map(x=>M[x]).filter(Boolean))]});S.cur=M[S.cur]||'p1';const t={};Object.keys(S.targets||{}).forEach(k=>{if(M[k])t[M[k]]=S.targets[k]});S.targets=t;save()}
 if(!S.order){S.order=['p3','p1','p2','p4'];if(S.names.p3==='Custom')S.names.p3='Alpine';save()}
 if(S.seed4!==1){S.seed4=1;const has=n=>S.order.find(id=>S.names[id]===n);['Alpine','Summer','Winter'].forEach(n=>{if(!has(n)){const id=n==='Winter'&&S.order.includes('p2')&&!S.items.some(i=>(i.profs||[]).includes('p2'))||n==='Winter'&&S.order.includes('p2')&&S.names.p2!=='Alpine'&&S.names.p2!=='Summer'?'p2':'p'+Date.now()+n;if(!S.order.includes(id))S.order.push(id);S.names[id]=n}});const f=['Alpine','Summer','Winter'].map(has),rest=S.order.filter(x=>!f.includes(x));S.order=[...f,...rest];save()}
