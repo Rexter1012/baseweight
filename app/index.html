@@ -313,13 +313,8 @@ button.lnk::after,button.lnk::before{display:none}
 .gp{display:inline-block;color:#fff;font-weight:700;font-size:13px;letter-spacing:.02em;line-height:1;padding:6px 12px;border-radius:999px;border:2px solid #e8dcc4;box-shadow:0 1px 0 rgba(0,0,0,.12)}
 .gp.ok{background:#3f7d4e}
 .gp.bad{background:#c2452d}
-.hero .rail.pl{height:34px;border-radius:999px;background:#2a2a26;margin:12px 0 4px;overflow:visible}
-.hero .rail.pl i{background:#4a4a43;border-radius:999px}
-.hero .rail.pl u{background:#f5f4ec;top:-4px;bottom:-4px;z-index:1}
-.hero .rail.pl span{position:absolute;inset:0;display:flex;align-items:center;gap:9px;padding:0 15px;color:#f5f4ec;font-weight:700;font-size:13px;letter-spacing:.02em;white-space:nowrap;z-index:2;pointer-events:none}
-.hero .rail.pl b{width:10px;height:10px;border-radius:50%;flex:none}
-.hero .rail.pl b.ok{background:#6fb47f}
-.hero .rail.pl b.bad{background:#e8614a}
+.hero .rail i.ok{background:#4f8a5f}
+.hero .rail i.bad{background:#b9472f}
 .ibt{display:inline-flex;vertical-align:-3px;margin-left:4px;padding:0;width:18px;height:18px;align-items:center;justify-content:center;background:none;border:0;color:var(--mut);cursor:pointer;clip-path:none}
 .ibt::after{display:none}
 .feain .fea{position:relative;inset:auto;z-index:0;overflow:visible;margin-top:6px}
@@ -466,8 +461,8 @@ function base(){
  let off=0;const tot=Object.values(ct).reduce((s,v)=>s+v,0),ent=Object.entries(ct).filter(([,v])=>v>0).sort((x,y)=>y[1]-x[1]),RR=52,CC=2*Math.PI*RR;
  const cn=k=>k.slice(k.indexOf('|')+1),cc=k=>colk(k.split('|')[0],cn(k)),colm=(o,t)=>{const e=Object.entries(o).filter(([,v])=>v>0).sort((x,y)=>y[1]-x[1]),T=e.reduce((s,[,v])=>s+v,0),m=e.length?e[0][1]:1;return `<div class="cc2"><div class="ch2">${t}</div><div class="ct2">${T?fmt(T):'–'}</div>`+(e.length?e.map(([k,v])=>`<button class="cj" data-jump="${esc(k)}"><div class="row" style="margin:0 0 3px;gap:4px"><span class="row cn2" style="justify-content:flex-start;gap:5px;min-width:0"><i class="dot" style="--c:${cc(k)}"></i><span>${esc(cn(k))}</span></span><span class="rt2"><span class="cw2">${(v/453.592).toFixed(1)} lb</span><b class="cp2">${(v/T*100).toFixed(0)}%</b></span></div><div style="height:10px;background:var(--line)"><div style="height:100%;width:${Math.max(v/m*100,3).toFixed(1)}%;background:${cc(k)}"></div></div></button>`).join(''):'<div class="mut" style="font-size:12px">Nothing checked.</div>')+'</div>'},cats=(Object.keys(cp).length?`<div class="cols2" role="group" aria-label="Weight by category">`+colm(cb,'Base weight')+colm(cp,'Total Pack')+`</div>`:'');
  return pb()+`<div class="bsw"><div class="hero"><button class="shr fth" data-fea="1" aria-label="Ultralight guidelines">${FSV}</button><button class="shr" data-sharesetup="1" aria-label="Share this ${TRIPV()?'trip':'pack'}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 002 2h10a2 2 0 002-2v-5"/></svg></button><div class="tl" style="color:#2a2a26;font-size:15px;padding-right:44px">${ic('mtn',18)}<span>Base weight · ${TRIPV()?esc(S.trip.name||'Untitled trip'):esc(pn(S.cur))}${cd?' · '+cd:''}</span></div><div class="big">${fmt(b)}</div>
- <div class="rail${tg?' pl':''}"><i style="width:${b/sc*100}%"></i>${tg?`<u style="left:${tg/sc*100}%"></u><span><b class="${ok?'ok':'bad'}"></b>${fmt(Math.abs(b-tg))} ${ok?'below':'over'} ${TRIPV()&&!S.act.from&&+S.act.t?'trip target':'target'} (${fmt(tg)})</span>`:''}</div>
- ${tg?``:`<div>Set a goal base weight in <button class="lnk" data-me="1">Profile</button>${TRIPV()?' or a target in Trip':''}.</div>`}</div>
+ <div class="rail"><i class="${tg?(ok?'ok':'bad'):''}" style="width:${b/sc*100}%"></i>${tg?`<u style="left:${tg/sc*100}%"></u>`:''}</div>
+ ${tg?`<div>${fmt(Math.abs(b-tg))} ${ok?'below':'over'} ${TRIPV()&&!S.act.from&&+S.act.t?'trip target':'target'} (${fmt(tg)})</div>`:`<div>Set a goal base weight in <button class="lnk" data-me="1">Profile</button>${TRIPV()?' or a target in Trip':''}.</div>`}</div>
  ${SS?sharePanel():''}<div class="card tp" style="margin-top:10px"><button class="shr fth ftp" data-fea="1" aria-label="Ultralight guidelines">${FSV}</button>${tl('gear','Total Pack','#f3dc7a')}<span class="n">${fmt(carry)}</span></div>
  <div class="g2"><div class="card">${tl('worn','Worn','#f6bf96')}<span class="n">${fmt(w)}</span></div><div class="card">${tl('cons','Consumables','#8db6d9')}<span class="n">${fmt(c)}</span></div>
  <div class="card">${tl('body','Pack vs Body (aim under 20%)','#f0907a')}<span class="n">${bw?(carry/bw*100).toFixed(0)+'%':'\u2013'}</span><div class="mut" style="font-size:12px;margin-top:2px">${bw?'Edit':'Add body weight'} in <button class="lnk" data-me="1">Profile</button>.</div></div>
