@@ -352,7 +352,8 @@ button.lnk::after,button.lnk::before{display:none}
 .mhb::after{display:none}
 .mhb.on{background:var(--pk);border-color:var(--pk);color:#2a2a26}
 .mpe{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 8px;background:var(--bg);border:1px solid var(--line);border-radius:8px;margin-bottom:6px;font-size:14px}
-.mpm{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:start;margin-top:10px}.mpm .cl{margin:0 0 4px}.mpm input{width:100%;box-sizing:border-box;height:42px}.mpm .mpch{display:flex;flex-wrap:wrap;gap:6px}.mpm .chip{margin:0}
+.mpm{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:start;margin-top:10px;margin-bottom:12px}.mpms{grid-column:2/5}.mpbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mpbt{position:relative;height:42px;padding:0 2px;margin:0;border:1px solid #cfcdbd;border-radius:8px;background:#fff;color:var(--ink);font:600 14px Barlow,sans-serif;clip-path:none;cursor:pointer}.mpbt::after{content:'';position:absolute;display:block;inset:auto 9px -9px 9px;height:4px;border-radius:2px;background:#e1dfd0}.mpbt.on::after{background:#f6bf96}.mpm .cl{margin:0 0 4px}.mpm input{width:100%;box-sizing:border-box;height:42px}.mpm .mpch{display:flex;flex-wrap:wrap;gap:6px}.mpm .chip{margin:0}
 .mpe .mht{flex-basis:100%;display:flex;gap:6px;margin:0}
 .mpe button.mp2{width:auto;height:26px;padding:0 10px;border-radius:13px;display:inline-flex;align-items:center;gap:5px;font:600 12px Barlow,sans-serif;color:var(--mut);background:#fff}
 .mpe button.mp2.on.h{background:#f6bf96;border-color:#f6bf96;color:#2a2a26}.mpe button.mp2.on.c{background:#9cc3d9;border-color:#9cc3d9;color:#2a2a26}
@@ -874,7 +875,7 @@ function meals(){const m=mpM(),ds=mpDays(),n=ds.length;if(MD>=n)MD=n-1;if(MD<0)M
  <div class="mds" id="mps">${ds.map(mpTile).join('')}</div>
  <div class="card" id="mpe"><div class="row" style="margin:0 0 8px"><h2 style="margin:0">Day ${MD+1}${dt?` <small class="mut" style="font-weight:500">${dt}</small>`:''}</h2></div>
  <div id="mpt">${mpTH()}</div>
- <div class="mpm"><div><div class="cl">${imp()?'Miles':'Km'} Today</div><input type="number" inputmode="decimal" step="any" data-mmi="1" placeholder="${mpDef()||'Optional'}" value="${esc(d.mi==null?'':d.mi)}"></div><div><div class="cl">Meals Today</div><div class="mpch">${['b','l','d'].map(k=>`<button class="chip s ${d.m[k]?'on':''}" data-mdm="${MD}|${k}">${MSL[k]}</button>`).join('')}</div></div></div>
+ <div class="mpm"><div><div class="cl">${imp()?'Miles':'Km'} Today</div><input type="number" inputmode="decimal" step="any" data-mmi="1" placeholder="${mpDef()||'0'}" value="${esc(d.mi==null?'':d.mi)}"></div><div class="mpms"><div class="cl">Select Meals</div><div class="mpbs">${['b','l','d'].map(k=>`<button type="button" class="mpbt ${d.m[k]?'on':''}" data-mdm="${MD}|${k}" aria-pressed="${d.m[k]?'true':'false'}">${MSL[k]}</button>`).join('')}</div></div></div>
  <div class="mpg">Meals</div>${['b','l','d'].map(k=>mpRow(MD,k,d)).join('')}<div class="mpg">Extras</div>${['ds','dr','sn','el'].map(k=>mpRow(MD,k,d)).join('')}<div class="mut" style="font-size:12px;margin-top:10px">Press and hold a food to move it to another meal.</div></div>
  <div class="card"><h2 style="margin:0 0 8px">Calories by Day</h2><div id="mpc">${mpChartH()}</div></div>
  <div class="card" style="position:relative"><h2 style="margin:0 0 8px">Fuel Estimator</h2><div id="mpf">${mpFuelH()}</div><button type="button" class="shr fueli" data-fuelinfo="1" aria-label="Fuel guidelines"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6v.2"/></svg></button></div>
