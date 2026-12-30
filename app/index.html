@@ -853,7 +853,7 @@ function mpTH(){const d=mpDays()[MD],c=Math.round(mpCal(d)),t=mpTgt(d);return `<
 const mpSafe=()=>{const m=mpM();return m.safe===undefined||m.safe===''||m.safe===null||isNaN(+m.safe)?10:+m.safe};
 function mpFuelH(){const hot=mpHot(),wd=mpHotDr(),need=hot*mpFpm()+wd*mpFpd(),sf=mpSafe(),req=need*(1+sf/100),have=mpFuel();
  if(!hot&&!wd)return '<div class="mut">Cold food and drinks only, so no fuel needed.</div>';
- const sc=Math.max(have,req)*1.1||1,ok=have>=req,chips=[5,10,15,20,25,30].map(v=>`<button type="button" class="chip s ${v===sf?'on':''}" data-msafe="${v}">${v}%</button>`).join('');
+ const sc=Math.max(have,req,300)*1.1,ok=have>=req,chips=[5,10,15,20,25,30].map(v=>`<button type="button" class="chip s ${v===sf?'on':''}" data-msafe="${v}">${v}%</button>`).join('');
  return `<div class="row" style="margin:0 0 2px"><b>${mpHotTxt()}</b><span class="mut">needs about ${mpG(req)}</span></div>
  <div class="rail"><i class="${ok?'ok':'bad'}" style="width:${have/sc*100}%"></i><u style="left:${req/sc*100}%"></u></div>
  ${have?`<div class="${ok?'':'mpbad'}">${ok?'You have '+mpG(have)+' packed. Covers your meals plus a '+sf+'% safety margin, with about '+mpG(have-req)+' to spare.':'You have '+mpG(have)+' packed. About '+mpG(req-have)+' short of your meals plus a '+sf+'% safety margin.'}</div>`:`<div class="mpbad">No fuel packed yet. <button class="lnk" data-jump="cache|Fuel">Add fuel in the Cache</button></div>`}
