@@ -169,7 +169,7 @@ nav{border-top:1px solid var(--tk);padding:6px 0 calc(6px + env(safe-area-inset-
 .ttl{display:block;margin:2px 0 6px}.ttl input{font:700 26px/1.15 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.03em;padding:12px 12px}
 .tsec{margin-top:16px;padding-top:10px;border-top:1.5px solid var(--line)}.tsec>b{display:block;margin-bottom:8px;font:700 12px/1 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
 .pf .rl{height:1px;background:var(--tk)}
-.add.sv{margin:16px 0 8px;padding:18px 12px;font:700 22px/1 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.add.sv{margin:16px 0 8px;padding:18px 12px;font:700 22px/1 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.04em;text-transform:none;background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .pp{display:grid;gap:8px}.pp .add{margin:0}
 .pt{display:flex;align-items:center;gap:10px;background:var(--bg);padding:8px 10px;--ch:9px;clip-path:polygon(var(--ch) 0,100% 0,100% calc(100% - var(--ch)),calc(100% - var(--ch)) 100%,0 100%,0 var(--ch))}
 .pt .bub{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#2a2a26;font:700 17px/1 'Barlow Condensed',Barlow,sans-serif}
@@ -198,7 +198,7 @@ body:not(.on)>*:not(#gate):not(script):not(style){display:none!important}
 .gt{text-align:center;margin:0;font-size:30px}.gs{text-align:center;margin-top:4px}
 .gk{display:block;width:100%;margin-top:10px;background:none;border:0;color:var(--mut);font:600 14px Barlow,sans-serif;text-decoration:underline;cursor:pointer;padding:6px}
 #trialbar{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--ink);color:var(--bg);padding:5px 12px;font:600 13px/1.2 Barlow,sans-serif}
-#trialbar[hidden]{display:none}#trialbar a{color:#2a2a26;background:var(--pk);padding:4px 10px;text-decoration:none;font:700 12px 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+#trialbar[hidden]{display:none}#trialbar a{color:#2a2a26;background:var(--pk);padding:4px 10px;text-decoration:none;font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:.04em;text-transform:none}
 .cal2{display:flex;align-items:stretch;margin:10px 0 12px}.cal2>div{flex:1;display:flex;flex-direction:column;gap:2px}.cal2>div+.vd+div,.cal2>.vd+div{padding-left:12px}.cal2>div{min-width:0}.cal2 .vd{width:1px;background:var(--line);flex:none}.cal2 small{font:700 11px 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}.cal2 b{font:700 22px/1.1 'Barlow Condensed',sans-serif}.cal2 i{font:600 13px Barlow,sans-serif;font-style:normal;color:var(--mut)}.cal2 em{font:600 12px Barlow,sans-serif;font-style:normal;color:var(--mut)}
 .ivb{display:flex;height:12px;background:var(--line)}.ivb i{display:block;height:100%;min-width:0}.iu{gap:8px;margin:6px 0;align-items:center}.uu{width:72px;flex:none}.uu input{width:100%}
 .lowb{margin-top:6px;padding:7px 10px;background:var(--bad);color:#fff;font:600 13px Barlow,sans-serif;--ch:8px;clip-path:polygon(var(--ch) 0,100% 0,100% calc(100% - var(--ch)),calc(100% - var(--ch)) 100%,0 100%,0 var(--ch))}.lowt{flex:none;margin-left:6px;padding:1px 6px;background:var(--bad);color:#fff;font:700 11px Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase}.fu{margin:4px 0 6px}
@@ -275,9 +275,9 @@ body.lk .ck{opacity:.4}
 button[data-arm="1"]:not(.warn){color:var(--bad);font-weight:700}
 .add.dn::after,.add.warn::after{--dc:var(--bad)}
 .hlp .bn h2,.hlp .sh h2{text-transform:uppercase;letter-spacing:.03em}
-.hlp .chips .chip{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+.hlp .chips .chip{text-transform:none;letter-spacing:.02em;font-size:14px}
 .hlp .rl{height:1px;background:var(--tk)}
-.add.adx{background:transparent;border-color:var(--apb);box-shadow:inset 0 0 0 1px var(--apb);color:var(--ap);font-weight:700;font-size:17px;letter-spacing:.03em;text-transform:capitalize}
+.add.adx{background:transparent;border-color:var(--apb);box-shadow:inset 0 0 0 1px var(--apb);color:var(--ap);font-weight:700;font-size:17px;letter-spacing:.03em;text-transform:none}
 .add.adx::after{--dc:var(--apb)}
 :root{--ap:#dc6f2c;--apb:#eda274}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ap:var(--pk);--apb:var(--pk)}}
@@ -429,6 +429,10 @@ button.lnk::after,button.lnk::before{display:none}
 .uhw{margin-left:10px;font-size:12px;color:var(--mut)}
 .gh:has(.gc){cursor:pointer;-webkit-tap-highlight-color:transparent}
 button.warn small,button[data-arm="1"] small{display:block;margin-top:2px;font-size:.8em;font-weight:500;letter-spacing:0;text-transform:none;line-height:1.25}
+.add.pkf{background:#f6bf96;color:#2a2a26;border-color:#f6bf96}
+.add.pkf::after{--dc:#f6bf96}
+.add.pko{background:transparent;color:#a85a22;border-color:#f6bf96;box-shadow:inset 0 0 0 1px #f6bf96;font-weight:700}
+.add.pko::after{--dc:#f6bf96}
 .add.sv.unl{background:#9fb8a0;color:#2a2a26;border-color:#9fb8a0}
 .add.sv.unl::after{--dc:#9fb8a0}
 #trialbar .tb{display:inline-flex;align-items:center;gap:3px;font:inherit;color:inherit;background:none;border:0;padding:4px 0;cursor:pointer;clip-path:none}
@@ -660,8 +664,8 @@ function tripMain(){const u=imp()?'lbs':'kg';
  <div class="tsec"><b>When</b><div class="g">${F('Start date','trip.start','date')}${F('Days','trip.days','number')}</div></div>
  <div class="tsec"><b>The route</b><div class="g">${F('Distance','trip.dist')}${F('Expected low (\u00b0)','trip.low')}</div></div>
  <div class="tsec"><b>Style and target</b><div class="g"><label>Style<select data-p="trip.style">${opt(['Ultralight','Super ultralight','Standard','Day hike'],get('trip.style'))}</select></label>${S.act.from?F('Target for '+esc(pn(S.act.from))+' ('+u+')','targets.'+S.act.from,'number',1):F('Target base weight ('+u+')','act.t','number',1)}</div></div>
- <div class="tsec"><b>Meal plan</b><div class="mut" style="margin:0 0 8px;font-size:14px;line-height:1.5">Plan each day's meals and snacks from your Cache. The planner checks your calories against your daily target, estimates fuel for hot meals, and sets how many of each food to pack.</div>${mpSumH()}<div class="pp"><button class="add" data-meals="1">Plan meals</button></div></div>
- <div class="tsec"><b>Who's going</b><div class="pp">${PPL().map((x,k)=>`<div class="pt"><span class="bub" style="background:${BC[k%BC.length]}">${esc(ini(x.name)||'+')}</span><div class="f"><input data-pp="${x.id}|name" placeholder="Name" value="${esc(x.name)}"><input data-pp="${x.id}|contact" placeholder="Phone or email" inputmode="email" value="${esc(x.contact)}"></div><button class="x" data-delp="${x.id}" aria-label="Remove person">\u2715</button></div>`).join('')}<button class="add" data-addp="1">+ Add person</button><button class="add" data-shr="1">Share packing list</button><button class="add" data-shr="2">Share trip plan</button></div>${SHR?shareBox():''}</div>
+ <div class="tsec"><b>Meal plan</b><div class="mut" style="margin:0 0 8px;font-size:14px;line-height:1.5">Plan each day's meals and snacks from your Cache. The planner checks your calories against your daily target, estimates fuel for hot meals, and sets how many of each food to pack.</div>${mpSumH()}<div class="pp"><button class="add pkf" data-meals="1">Plan meals</button></div></div>
+ <div class="tsec"><b>Who's going</b><div class="pp">${PPL().map((x,k)=>`<div class="pt"><span class="bub" style="background:${BC[k%BC.length]}">${esc(ini(x.name)||'+')}</span><div class="f"><input data-pp="${x.id}|name" placeholder="Name" value="${esc(x.name)}"><input data-pp="${x.id}|contact" placeholder="Phone or email" inputmode="email" value="${esc(x.contact)}"></div><button class="x" data-delp="${x.id}" aria-label="Remove person">\u2715</button></div>`).join('')}<button class="add pko" data-addp="1">+ Add person</button><button class="add pko" data-shr="1">Share packing list</button><button class="add pko" data-shr="2">Share trip plan</button></div>${SHR?shareBox():''}</div>
  <button class="add sv" data-tab="gear">Start packing</button></div>`}
 function htF(){const H=+S.bio.h||0;if(!imp()){const c=H?Math.round(H*2.54):0;let r='<option value="">cm</option>';for(let i=120;i<=230;i++)r+=`<option value="${i}" ${c===i?'selected':''}>${i}</option>`;return `<label>Height (cm)<select class="dd" data-ht="cm">${r}</select></label>`}const ft=H?Math.floor(H/12):'',inn=H?H%12:'',o=(a,b,v)=>{let r='<option value="">'+(a==='ft'?'ft':'in')+'</option>';for(let i=b[0];i<=b[1];i++)r+=`<option value="${i}" ${v===i?'selected':''}>${i}</option>`;return r};return `<label style="grid-column:span 2">Height<div style="display:flex;gap:8px"><select class="dd" data-ht="ft" aria-label="Feet">${o('ft',[3,8],ft)}</select><select class="dd" data-ht="in" aria-label="Inches">${o('in',[0,11],inn)}</select></div></label>`}
 function estCal(){const b=S.bio,kg=(+b.bw||0)/1000,cm=(+b.h||0)*2.54,age=+b.age||0;if(!kg||!cm||!age)return 0;const sx=b.est==='m'?5:b.est==='f'?-161:-78;return Math.max(0,Math.round((10*kg+6.25*cm-5*age+sx)*(b.pace==='r'?1.7:b.pace==='b'?2.1:1.9)/50)*50)}
