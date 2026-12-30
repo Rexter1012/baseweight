@@ -22,10 +22,10 @@
     mode = m || mode;
     var up = mode === 'up';
     show(head(up ? 'Start your free trial' : 'Welcome back', up ? '14 days free. No card needed.' : 'Log in to open your gear.') +
-      '<div class="card" style="margin-top:14px"><div class="acs"><button class="chip ' + (up ? 'on' : '') + '" data-m="up">Sign up</button><button class="chip ' + (up ? '' : 'on') + '" data-m="in">Log in</button></div>' +
+      '<div class="card" style="margin-top:14px"><div class="acs"><button class="chip ' + (up ? 'on' : '') + '" data-m="up">Sign Up</button><button class="chip ' + (up ? '' : 'on') + '" data-m="in">Log In</button></div>' +
       '<form id="af" novalidate><div class="g" style="grid-template-columns:1fr"><label>Email<input id="ge" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"></label>' +
       '<label>Password<input id="gp" type="password" autocomplete="' + (up ? 'new-password' : 'current-password') + '" placeholder="' + (up ? 'At least 8 characters' : 'Your password') + '"></label></div>' +
-      '<button class="add sv" style="margin-top:14px" type="submit" data-go="1">' + (up ? 'Create account' : 'Log in') + '</button></form>' +
+      '<button class="add sv" style="margin-top:14px" type="submit" data-go="1">' + (up ? 'Create Account' : 'Log In') + '</button></form>' +
       '<div class="gm mut" style="margin-top:10px;min-height:18px"></div>' +
       (up ? '' : '<button class="gk" data-forgot="1">Forgot password?</button>') + '</div>' +
       '<div class="mut" style="margin-top:12px;text-align:center"><a href="/" style="color:inherit">Back to baseweight home</a></div>');
@@ -78,7 +78,7 @@
     };
   }
   function errScreen(t) {
-    show(head('Could not load your account', esc(t)) + '<button class="add sv" style="margin-top:14px" data-retry="1">Try again</button><button class="gk" data-out="1">Log out</button>');
+    show(head('Could not load your account', esc(t)) + '<button class="add sv" style="margin-top:14px" data-retry="1">Try Again</button><button class="gk" data-out="1">Log Out</button>');
     gate.querySelector('[data-retry]').onclick = function () { location.reload(); };
     gate.querySelector('[data-out]').onclick = logout;
   }
@@ -91,13 +91,13 @@
     show(head('Your free trial has ended', 'Your gear is safe. Unlock Baseweight once, for $27, to keep using it.') +
       '<div class="card" style="margin-top:14px">' +
       (url ? '<a class="add sv unl" style="display:block;text-align:center;text-decoration:none" href="' + esc(url) + '">Unlock for $27</a>' : '<div class="mut">Payments are not open yet. Check back soon.</div>') +
-      '<button class="gk" data-exp="1">Download my data</button><button class="gk" data-out="1">Log out</button></div>' +
-      '<div class="mut" style="margin-top:12px;text-align:center">We keep your gear until you delete your account.<br><button class="gk" data-del="1" style="margin-top:4px">Delete my account</button></div><div class="gm mut" style="text-align:center;min-height:18px;margin-top:6px"></div>');
+      '<button class="gk" data-exp="1">Download My Data</button><button class="gk" data-out="1">Log Out</button></div>' +
+      '<div class="mut" style="margin-top:12px;text-align:center">We keep your gear until you delete your account.<br><button class="gk" data-del="1" style="margin-top:4px">Delete My Account</button></div><div class="gm mut" style="text-align:center;min-height:18px;margin-top:6px"></div>');
     gate.querySelector('[data-exp]').onclick = function () { download(cloud || {}); };
     var dl = gate.querySelector('[data-del]');
     dl.onclick = async function () {
-      if (!dl.dataset.arm) { dl.dataset.arm = '1'; dl.innerHTML = 'You sure?<br><small>This cannot be undone.</small>'; dl.style.color = 'var(--bad)'; setTimeout(function () { dl.dataset.arm = ''; dl.textContent = 'Delete my account'; dl.style.color = ''; }, 4000); return; }
-      dl.disabled = true; var m = await deleteAccount(); dl.disabled = false; dl.dataset.arm = ''; dl.textContent = 'Delete my account'; dl.style.color = ''; if (m) msg(m, 1);
+      if (!dl.dataset.arm) { dl.dataset.arm = '1'; dl.innerHTML = 'You sure?<br><small>This cannot be undone.</small>'; dl.style.color = 'var(--bad)'; setTimeout(function () { dl.dataset.arm = ''; dl.textContent = 'Delete My Account'; dl.style.color = ''; }, 4000); return; }
+      dl.disabled = true; var m = await deleteAccount(); dl.disabled = false; dl.dataset.arm = ''; dl.textContent = 'Delete My Account'; dl.style.color = ''; if (m) msg(m, 1);
     };
     gate.querySelector('[data-out]').onclick = logout;
   }
