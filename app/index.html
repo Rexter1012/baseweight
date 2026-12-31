@@ -430,8 +430,8 @@ button.lnk::after,button.lnk::before{display:none}
 #aisheet .aibt{display:flex;gap:10px;margin:14px 0 10px}
 #aisheet .aiph{color:#2a2a26;flex:1;text-align:center;padding:13px 6px;background:#fff;border:2px solid #e1dfd0;font-weight:700;font-size:15px;cursor:pointer}
 #aisheet .aiph.pk{background:#f6bf96;border-color:#2a2a26}
-#aisheet .aic{display:block;margin:0 auto;background:none;border:0;color:#6b6a5e;font:600 14px Barlow,sans-serif;padding:6px 12px;cursor:pointer;clip-path:none}
-#aisheet .aic::after{display:none}
+#aisheet .aic{position:relative;display:block;width:100%;margin:10px 0 0;background:transparent;border:1.5px solid var(--tk);border-radius:0;color:var(--ink);font:700 18px/1 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.04em;padding:14px 12px;cursor:pointer;--ch:10px;--dc:var(--tk);clip-path:polygon(var(--ch) 0,100% 0,100% calc(100% - var(--ch)),calc(100% - var(--ch)) 100%,0 100%,0 var(--ch))}.aic::after{content:"";position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(135deg,transparent 50%,var(--dc) 50%,var(--dc) calc(50% + 1.5px),transparent calc(50% + 1.5px)) 0 0/var(--ch) var(--ch) no-repeat,linear-gradient(315deg,transparent 50%,var(--dc) 50%,var(--dc) calc(50% + 1.5px),transparent calc(50% + 1.5px)) 100% 100%/var(--ch) var(--ch) no-repeat}
+
 #aisheet .ailb{height:8px;background:#2a2a26;border-radius:4px;overflow:hidden;margin:14px 0 10px}
 #aisheet .ailb i{display:block;height:100%;width:0;background:#f6bf96;animation:ailb 1.4s linear forwards}
 @keyframes ailb{to{width:100%}}
