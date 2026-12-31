@@ -388,6 +388,7 @@ button.lnk::after,button.lnk::before{display:none}
 #aisheet .mpsr .mpn{flex:none;width:56px;height:42px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #e1dfd0;border-radius:8px;background:#fff;font-weight:700;font-size:17px}
 #aisheet .mpsr.off .t{opacity:.5}
 .mpro{background:#eceadb!important;color:#6b6a5e}
+.mp3{gap:8px!important}.mp3 label{font-size:12.5px;line-height:1.15;min-width:0;display:flex;flex-direction:column;justify-content:flex-end}.mp3 label input{margin-top:5px}.mp3 input{padding-left:10px;padding-right:6px}
 .card.o .g .mpadd{grid-column:1/-1;width:100%;margin:0;box-sizing:border-box;clip-path:none;border-radius:8px;height:42px;background:transparent;border:1.5px dashed #b9b7a6;color:#2a2a26;gap:6px}
 .card.o .g .mpadd::after{display:none}
 .card.o .g .mpadd svg{flex:none}
@@ -906,8 +907,8 @@ const mpRow=(k,key,d)=>{const hotOk=['b','l','d','dr'].includes(key);if(['b','l'
 function meals(){const m=mpM(),ds=mpDays(),n=ds.length;if(MD>=n)MD=n-1;if(MD<0)MD=0;const d=ds[MD],u=imp()?'mi':'km',un=mpFood().filter(i=>mpUsed(i.id)>0),dt=mpDate(MD),cals=(+S.bio.cal||0);
  return `<div style="margin:0 2px 8px"><button class="lnk" data-tab="trip">\u2190 Back to Trip</button></div>
  <div class="card bn"><span class="bi">${ic('apple',26)}</span><div class="bt"><h2>Meal Plan</h2><p>${esc(S.trip.name||'Untitled trip')} \u00b7 ${n} day${n>1?'s':''}</p></div></div>
- <div class="card"><div class="g" style="grid-template-columns:1fr 1fr"><label>Average ${imp()?'miles':'km'} per day<input id="mpavg" class="mpro" readonly tabindex="-1" placeholder="\u2014" value="${mpAvgT()}"></label><label>Fuel per hot item (${imp()?'oz':'g'})<input type="number" inputmode="decimal" step="any" data-mfp="1" value="${imp()?+(mpFpm()/28.3495).toFixed(2):Math.round(mpFpm())}"></label></div>
- <div class="mut" style="font-size:13px;margin-top:8px">${cals?'Calories per day: '+cals.toLocaleString()+'. ':''}${cals?'':'Set calories per day in '}<button class="lnk" data-me="1">Profile</button>${cals?' to change it.':' for daily targets.'} Leave a day\'s miles blank and it shares what is left of your trip distance evenly.</div><div id="mpnote">${mpNote()}</div></div>
+ <div class="card"><div class="g mp3" style="grid-template-columns:1fr 1fr 1fr"><label>Avg ${imp()?'miles':'km'} per day<input id="mpavg" class="mpro" readonly tabindex="-1" placeholder="\u2014" value="${mpAvgT()}"></label><label>Calories per day<input class="mpro" readonly tabindex="-1" placeholder="\u2014" value="${cals?cals.toLocaleString():''}"></label><label>Fuel per hot item (${imp()?'oz':'g'})<input type="number" inputmode="decimal" step="any" data-mfp="1" value="${imp()?+(mpFpm()/28.3495).toFixed(2):Math.round(mpFpm())}"></label></div>
+ <div class="mut" style="font-size:13px;margin-top:8px">${cals?'':'Set calories per day in '}${cals?'Change calories in ':''}<button class="lnk" data-me="1">Profile</button>${cals?'. ':' for daily targets. '}Leave a day\'s miles blank and it shares what is left of your trip distance evenly.</div><div id="mpnote">${mpNote()}</div></div>
  <div class="mds" id="mps">${ds.map(mpTile).join('')}</div>
  <div class="card" id="mpe"><div class="row" style="margin:0 0 8px"><h2 style="margin:0">Day ${MD+1}${dt?` <small class="mut" style="font-weight:500">${dt}</small>`:''}</h2></div>
  <div id="mpt">${mpTH()}</div>
