@@ -461,7 +461,7 @@ button.lnk::after,button.lnk::before{display:none}
 .uhw{margin-left:10px;font-size:12px;color:var(--mut)}
 .gh:has(.gc){cursor:pointer;-webkit-tap-highlight-color:transparent}
 button.warn small,button[data-arm="1"] small{display:block;margin-top:2px;font-size:.8em;font-weight:500;letter-spacing:0;text-transform:none;line-height:1.25}
-.add.pkf{background:#f6bf96;color:#2a2a26;border-color:#f6bf96;font:700 22px/1 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.04em}
+.add.sv.pkb{background:#f6bf96;color:#2a2a26;border-color:#f6bf96}.add.pkf{background:#f6bf96;color:#2a2a26;border-color:#f6bf96;font:700 22px/1 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.04em}
 .add.pkf::after{--dc:#f6bf96}
 .add.pko{background:transparent;color:#a85a22;border-color:#f6bf96;box-shadow:inset 0 0 0 1px #f6bf96;font-weight:700}
 .add.pko::after{--dc:#f6bf96}
@@ -700,7 +700,7 @@ function lib(kind){if(CR===kind)return crlist(kind);
 const F=(l,p,t,c)=>`<label>${l}<input data-p="${p}" ${c?'data-c="1"':''} type="${t||'text'}" ${t==='number'?'inputmode="decimal" step="any"':''} value="${esc(c?wd(get(p)):get(p))}"></label>`;
 function trip(){const t=TR&&tr().find(x=>x.id==TR&&!x.draft);if(t)return tripd(t);TR=null;return tripMain()+hist()}
 function tripMain(){const u=imp()?'lbs':'kg';
- if(!TRIPV())return S.act?'<div class="card"><div class="mut">A trip is in progress. Tap Trip above to open it.</div></div>':`${shareAsk()}<div class="pp" style="margin-top:6px"><button class="add sv" data-starttrip="1">Start Trip from ${esc(pn(S.cur))}</button><button class="add sv alt" data-starttrip="0">Start Trip from Scratch</button></div><div class="mut" style="margin:6px 2px">From scratch starts with nothing checked.</div>`;
+ if(!TRIPV())return S.act?'<div class="card"><div class="mut">A trip is in progress. Tap Trip above to open it.</div></div>':`${shareAsk()}<div class="pp" style="margin-top:6px"><button class="add sv pkb" data-starttrip="1">Start Trip from ${esc(pn(S.cur))}</button><button class="add sv alt" data-starttrip="0">Start Trip from Scratch</button></div><div class="mut" style="margin:6px 2px">From scratch starts with nothing checked.</div>`;
  return `<div class="card"><h2 class="tn">Trip: ${esc(S.trip.name||'Untitled trip')}</h2>
  <div class="tsec"><b>Where</b><div class="g" style="grid-template-columns:1fr"><label>Adventure title<input data-p="trip.name" placeholder="Next adventure title" value="${esc(get('trip.name'))}"></label><label>Location<input data-p="trip.loc" placeholder="Trailhead, park or coordinates" value="${esc(get('trip.loc'))}"></label></div>${get('trip.loc')?`<a class="map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(get('trip.loc'))}" target="_blank" rel="noopener">Open in Maps</a>`:''}</div>
  <div class="tsec"><b>When</b><div class="g">${F('Start date','trip.start','date')}${F('Days','trip.days','number')}</div></div>
