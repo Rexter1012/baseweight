@@ -397,7 +397,7 @@ button.lnk::after,button.lnk::before{display:none}
 .cmbig.a{background:#f6bf96}
 .cmbig.b{background:#9cc3d9}
 .cmsel .dd{flex:1;min-width:0}
-.cmsel .ddb{height:50px;margin:0;font:600 15px Barlow,sans-serif;border:1.5px solid var(--line);border-left:0;border-radius:0 12px 12px 0;padding:0 8px 0 9px;gap:4px;background:var(--card)}
+.cmsel .ddb{height:50px;margin:0;font:600 15px Barlow,sans-serif;border:1.5px solid var(--line);border-left:0;border-radius:0;padding:0 8px 0 9px;gap:4px;background:var(--card)}
 .cmsel.a .ddb{border-color:#f6bf96}
 .cmsel.b .ddb{border-color:#9cc3d9}
 .cmsel .ddb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1013,7 +1013,7 @@ function cmp(){const O=S.act?['trip',...S.order]:S.order;
  const df=lst(oa,CMP.a,'a')+lst(ob,CMP.b,'b')+qh;
  return hd+`<div class="cmw"><div class="cmt">Select Packs</div><div class="cmsr">${chips('a')}${chips('b')}</div></div>
  <div class="card"><h2 style="display:flex;align-items:center;gap:8px"><b class="ti" style="background:#f3dc7a">${ic('gear',15)}</b>Weight</h2>${mh}</div>
- <div class="card"><h2 style="display:flex;align-items:center;gap:8px"><b class="ti" style="background:#9fb8a0">${ic('chart',15)}</b>By Category</h2><div class="mut" style="font-size:12px;margin:2px 0 8px">Biggest differences first. The number on the right is B compared with A. Tap a category to see its items.</div>${kh||'<div class="mut">Check items in the Vault to add them to a pack.</div>'}</div>
+ <div class="card"><h2 style="display:flex;align-items:center;gap:8px"><b class="ti" style="background:#9fb8a0">${ic('chart',15)}</b>By Category</h2><div class="mut" style="font-size:12px;margin:2px 0 8px">Tap a category to compare individual items.</div>${kh||'<div class="mut">Check items in the Vault to add them to a pack.</div>'}</div>
  <div class="card"><h2 style="display:flex;align-items:center;gap:8px"><b class="ti" style="background:#f0907a">${ic('cache',15)}</b>What\u2019s Different</h2>${df||'<div class="mut" style="margin-top:6px">These two packs hold the same gear.</div>'}</div>`}
 function meals(){const m=mpM(),ds=mpDays(),n=ds.length;if(MD>=n)MD=n-1;if(MD<0)MD=0;const d=ds[MD],u=imp()?'mi':'km',un=mpFood().filter(i=>mpUsed(i.id)>0),dt=mpDate(MD),cals=(+S.bio.cal||0);
  return `<div style="margin:0 2px 8px"><button class="lnk" data-tab="trip">\u2190 Back to Trip</button></div>
