@@ -389,16 +389,18 @@ button.lnk::after,button.lnk::before{display:none}
 #aisheet .mpsr.off .t{opacity:.5}
 .mpro{background:#eceadb!important;color:#6b6a5e}
 .cmr{display:flex;align-items:center;gap:10px;margin:0 0 10px}
-.cmsel{display:flex;align-items:stretch;margin:0 0 10px}
-.cmsel:last-child{margin-bottom:0}
-.cmbig{flex:none;width:56px;height:56px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:700 36px/1 'Barlow Condensed',Barlow,sans-serif;color:#2a2a26;--ch:12px;clip-path:polygon(var(--ch) 0,100% 0,100% 100%,var(--ch) 100%,0 calc(100% - var(--ch)),0 var(--ch))}
+.cmt{font:700 12px/1 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.cmsr{display:flex;gap:10px}
+.cmsel{display:flex;align-items:stretch;flex:1 1 0;min-width:0;margin:0}
+.cmbig{flex:none;width:40px;height:50px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:700 30px/1 'Barlow Condensed',Barlow,sans-serif;color:#2a2a26;--ch:10px;clip-path:polygon(var(--ch) 0,100% 0,100% 100%,var(--ch) 100%,0 calc(100% - var(--ch)),0 var(--ch))}
 .cmbig.a{background:#f6bf96}
 .cmbig.b{background:#9cc3d9}
 .cmsel .dd{flex:1;min-width:0}
-.cmsel .ddb{height:56px;margin:0;font:600 18px Barlow,sans-serif;border:1.5px solid var(--line);border-left:0;border-radius:0 12px 12px 0;padding:0 16px;background:var(--card)}
+.cmsel .ddb{height:50px;margin:0;font:600 15px Barlow,sans-serif;border:1.5px solid var(--line);border-left:0;border-radius:0 12px 12px 0;padding:0 8px 0 9px;gap:4px;background:var(--card)}
 .cmsel.a .ddb{border-color:#f6bf96}
 .cmsel.b .ddb{border-color:#9cc3d9}
-.cmsel .ddb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cmr:last-child{margin-bottom:0}
+.cmsel .ddb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmsel .ddb svg{flex:none}.cmr:last-child{margin-bottom:0}
 .cmb{flex:none;width:20px;height:20px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font:700 12px/1 Barlow,sans-serif;font-style:normal;color:#2a2a26;margin-right:0}
 .cmb.a{background:#f6bf96}.cmb.b{background:#9cc3d9}
 .cmch{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
@@ -1003,7 +1005,7 @@ function cmp(){const O=S.act?['trip',...S.order]:S.order;
  const lst=(its,p,k)=>{if(!its.length)return '';const t=its.reduce((s,i)=>s+gp(i,p),0);return `<div class="cms"><div class="row" style="margin:0 0 6px"><span class="row" style="gap:6px;justify-content:flex-start;min-width:0">${bd(k)}<b class="cml">Only in ${esc(cpn(p))}</b></span><span class="cmx">${cw(t)}</span></div>${its.slice().sort((x,y)=>gp(y,p)-gp(x,p)).map(i=>row(i,p)).join('')}</div>`};
  const qh=qd.length?`<div class="cms"><div class="row" style="margin:0 0 6px"><b class="cml">Different quantity</b></div>${qd.map(i=>`<div class="cmi"><span>${esc(i.name||'Unnamed')}</span><b>A \u00d7 ${qp(i,CMP.a)} \u00b7 B \u00d7 ${qp(i,CMP.b)}</b></div>`).join('')}</div>`:'';
  const df=lst(oa,CMP.a,'a')+lst(ob,CMP.b,'b')+qh;
- return hd+`<div class="card">${chips('a')}${chips('b')}</div>
+ return hd+`<div class="card"><div class="cmt">Select Packs</div><div class="cmsr">${chips('a')}${chips('b')}</div></div>
  <div class="card"><h2 style="display:flex;align-items:center;gap:8px"><b class="ti" style="background:#f3dc7a">${ic('gear',15)}</b>Weight</h2>${mh}</div>
  <div class="card"><h2 style="display:flex;align-items:center;gap:8px"><b class="ti" style="background:#9fb8a0">${ic('chart',15)}</b>By Category</h2><div class="mut" style="font-size:12px;margin:2px 0 8px">Biggest differences first. The number on the right is B compared with A. Tap a category to see its items.</div>${kh||'<div class="mut">Check items in the Vault to add them to a pack.</div>'}</div>
  <div class="card"><h2 style="display:flex;align-items:center;gap:8px"><b class="ti" style="background:#f0907a">${ic('cache',15)}</b>What\u2019s Different</h2>${df||'<div class="mut" style="margin-top:6px">These two packs hold the same gear.</div>'}</div>`}
