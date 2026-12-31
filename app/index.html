@@ -388,7 +388,17 @@ button.lnk::after,button.lnk::before{display:none}
 #aisheet .mpsr .mpn{flex:none;width:56px;height:42px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;background:var(--card);font-weight:700;font-size:17px}
 #aisheet .mpsr.off .t{opacity:.5}
 .mpro{background:#eceadb!important;color:#6b6a5e}
-.cmr{display:flex;align-items:center;gap:10px;margin:0 0 10px}.cmr:last-child{margin-bottom:0}
+.cmr{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.cmsel{display:flex;align-items:stretch;margin:0 0 10px}
+.cmsel:last-child{margin-bottom:0}
+.cmbig{flex:none;width:56px;height:56px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:700 36px/1 'Barlow Condensed',Barlow,sans-serif;color:#2a2a26;--ch:12px;clip-path:polygon(var(--ch) 0,100% 0,100% 100%,var(--ch) 100%,0 calc(100% - var(--ch)),0 var(--ch))}
+.cmbig.a{background:#f6bf96}
+.cmbig.b{background:#9cc3d9}
+.cmsel .dd{flex:1;min-width:0}
+.cmsel .ddb{height:56px;margin:0;font:600 18px Barlow,sans-serif;border:1.5px solid var(--line);border-left:0;border-radius:0 12px 12px 0;padding:0 16px;background:var(--card)}
+.cmsel.a .ddb{border-color:#f6bf96}
+.cmsel.b .ddb{border-color:#9cc3d9}
+.cmsel .ddb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cmr:last-child{margin-bottom:0}
 .cmb{flex:none;width:20px;height:20px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font:700 12px/1 Barlow,sans-serif;font-style:normal;color:#2a2a26;margin-right:0}
 .cmb.a{background:#f6bf96}.cmb.b{background:#9cc3d9}
 .cmch{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
@@ -980,7 +990,7 @@ function cmp(){const O=S.act?['trip',...S.order]:S.order;
  if(O.length<2)return hd+'<div class="card"><div class="mut">Add a second pack to compare. Hold a pack tab and tap the copy icon to duplicate one.</div></div>';
  const A=cmpStat(CMP.a),B=cmpStat(CMP.b),na=1,nb=1;
  const bd=k=>`<i class="cmb ${k}">${k.toUpperCase()}</i>`;
- const chips=k=>`<div class="cmr">${bd(k)}<div class="cmch">${O.map(p=>`<button class="cmc ${CMP[k]===p?'on '+k:''}" data-cmp${k}="${p}">${esc(cpn(p))}</button>`).join('')}</div></div>`;
+ const chips=k=>`<div class="cmsel ${k}"><span class="cmbig ${k}">${k.toUpperCase()}</span><select data-cmpsel="${k}">${O.map(p=>`<option value="${p}"${CMP[k]===p?' selected':''}>${esc(cpn(p))}</option>`).join('')}</select></div>`;
  const dif=(a,b)=>{const d=b-a;return Math.abs(d)<.05?'<span class="mut" style="font-size:13px">Same</span>':`<span class="cmd">${bd(d<0?'b':'a')} ${fmt(Math.abs(d))} lighter</span>`};
  const MT=[['Base Weight','b'],['Total Pack','carry'],['Worn','w'],['Consumables','c']];
  const mh=MT.map(([t,k])=>`<div class="cmm"><div class="row" style="margin:0 0 6px"><b class="cml">${t}</b>${dif(A[k],B[k])}</div><div class="cmv"><div class="${A[k]<=B[k]?'lt':''}">${bd('a')}${fmt(A[k])}</div><div class="${B[k]<=A[k]?'lt':''}">${bd('b')}${fmt(B[k])}</div></div></div>`).join('');
@@ -1075,7 +1085,7 @@ document.addEventListener('focusout',e=>{const t=e.target;if(t.dataset&&t.datase
 document.addEventListener('focusout',e=>{if(e.target.dataset&&e.target.dataset.nc)commitNC()});
 document.addEventListener('keydown',e=>{const d=e.target.dataset||{};if(e.key==='Enter'&&d.nc)e.target.blur();if(e.key==='Escape'&&d.nc){e.target.value='';e.target.blur()}if(e.key==='Enter'&&d.mgname){e.target.blur();R()}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.rn)e.target.blur()});
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset.ph)photo(t);else if(t.dataset.av)avatar(t);else if(t.dataset.ck&&LCK()){R();lockMsg()}else if(t.dataset.ck){const it=S.items[+t.dataset.ck];if(TRIPV()){const a=S.act.chk,k=a.indexOf(it.id);if(t.checked){if(k<0)a.push(it.id)}else if(k>=0)a.splice(k,1)}else{const a=it.profs,k=a.indexOf(S.cur);if(t.checked){if(k<0)a.push(S.cur)}else if(k>=0)a.splice(k,1)}save();R()}else if(t.dataset.p==='trip.name'){const v=t.value.trim()||'Untitled trip',a=document.querySelector('.ed.trip .edt>span'),h=document.querySelector('h2.tn');if(a)a.textContent=v;if(h)h.textContent='Trip: '+v}else if(t.dataset.upd){S.act.upd=t.checked;save()}else if(t.dataset.went){const x=PPL().find(y=>y.id==t.dataset.went);if(x){x.went=t.checked;save()}}else if(t.dataset.mgname)renameCat(t);else if(t.dataset.t==='loc'||t.dataset.p==='trip.loc'){const c=t.closest('.tsec'),lb=t.closest('.g'),v=t.value.trim();let a=c.querySelector('a.map');if(!v){if(a)a.remove()}else{if(!a){a=document.createElement('a');a.className='map';a.target='_blank';a.rel='noopener';a.textContent='Open in Maps';lb.after(a)}a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(v)}}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.cmpsel){const k=t.dataset.cmpsel,o=k==='a'?'b':'a',v=t.value;if(CMP[o]===v)CMP[o]=CMP[k];CMP[k]=v;R();return}if(t.dataset.ph)photo(t);else if(t.dataset.av)avatar(t);else if(t.dataset.ck&&LCK()){R();lockMsg()}else if(t.dataset.ck){const it=S.items[+t.dataset.ck];if(TRIPV()){const a=S.act.chk,k=a.indexOf(it.id);if(t.checked){if(k<0)a.push(it.id)}else if(k>=0)a.splice(k,1)}else{const a=it.profs,k=a.indexOf(S.cur);if(t.checked){if(k<0)a.push(S.cur)}else if(k>=0)a.splice(k,1)}save();R()}else if(t.dataset.p==='trip.name'){const v=t.value.trim()||'Untitled trip',a=document.querySelector('.ed.trip .edt>span'),h=document.querySelector('h2.tn');if(a)a.textContent=v;if(h)h.textContent='Trip: '+v}else if(t.dataset.upd){S.act.upd=t.checked;save()}else if(t.dataset.went){const x=PPL().find(y=>y.id==t.dataset.went);if(x){x.went=t.checked;save()}}else if(t.dataset.mgname)renameCat(t);else if(t.dataset.t==='loc'||t.dataset.p==='trip.loc'){const c=t.closest('.tsec'),lb=t.closest('.g'),v=t.value.trim();let a=c.querySelector('a.map');if(!v){if(a)a.remove()}else{if(!a){a=document.createElement('a');a.className='map';a.target='_blank';a.rel='noopener';a.textContent='Open in Maps';lb.after(a)}a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(v)}}});
 document.addEventListener('click',e=>{if(LP===2){LP=0;return}if(EDIT&&!e.target.closest('.tabs'))commit();const b=e.target.closest('button');if(!b){const gc=!SEL&&!CR&&(e.target.closest('.gh')||{querySelector(){}}).querySelector('.gc');if(gc)gc.click();return}const d=b.dataset;if(LP&&(d.prof||d.fn!==undefined)){LP=0;return}
  if(d.tab){TR=null;MGR=null;NC=null;S.tab=d.tab;save();R();scrollTo(0,0)}
  else if(d.prof){S.cur=d.prof;FIN=0;save();R()}
