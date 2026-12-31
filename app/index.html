@@ -411,7 +411,11 @@ button.lnk::after,button.lnk::before{display:none}
 .cmd{display:inline-flex;align-items:center;gap:6px;font:600 13px Barlow,sans-serif;color:var(--ink)}
 .cmx{font:600 13px Barlow,sans-serif;color:var(--mut);white-space:nowrap}
 .cmm{padding:12px 0;border-top:1px solid var(--line)}.cmm:first-of-type{border-top:0;padding-top:8px}
-.cmv{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cmv>div{display:flex;align-items:center;gap:7px;font:500 15px Barlow,sans-serif;color:var(--mut)}.cmv>div.lt{color:var(--ink);font-weight:700}
+.cmv{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}.cmv>div{display:block;font:500 15px Barlow,sans-serif;color:var(--mut)}
+.cmv1{display:flex;align-items:center;gap:7px}
+.cmsub{margin:3px 0 0 27px;font:500 12px Barlow,sans-serif;color:var(--mut)}
+.cmfe{display:inline-flex;color:var(--ok)}
+.cmfe svg{width:16px;height:16px}.cmv>div.lt{color:var(--ink);font-weight:700}
 .cmk{padding:8px 0;border-top:1px solid var(--line)}.cmk:first-of-type{border-top:0}
 .cmbar{display:flex;align-items:center;gap:8px;margin:3px 0}.cmbar>span{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.cmbar i{display:block;height:100%;border-radius:4px}.cmbar i.a{background:#f6bf96}.cmbar i.b{background:#9cc3d9}.cmbar em{width:64px;text-align:right;font:500 12px Barlow,sans-serif;font-style:normal;color:var(--mut)}
 .cms{padding:10px 0;border-top:1px solid var(--line)}.cms:first-of-type{border-top:0;padding-top:6px}
@@ -996,7 +1000,8 @@ function cmp(){const O=S.act?['trip',...S.order]:S.order;
  const chips=k=>`<div class="cmsel ${k}"><span class="cmbig ${k}">${k.toUpperCase()}</span><select data-cmpsel="${k}">${O.map(p=>`<option value="${p}"${CMP[k]===p?' selected':''}>${esc(cpn(p))}</option>`).join('')}</select></div>`;
  const dif=(a,b)=>{const d=b-a;return Math.abs(d)<.05?'<span class="mut" style="font-size:13px">Same</span>':`<span class="cmd">${bd(d<0?'b':'a')} ${fmt(Math.abs(d))} lighter</span>`};
  const MT=[['Base Weight','b'],['Total Pack','carry'],['Worn','w'],['Consumables','c']];
- const mh=MT.map(([t,k])=>`<div class="cmm"><div class="row" style="margin:0 0 6px"><b class="cml">${t}</b>${dif(A[k],B[k])}</div><div class="cmv"><div class="${A[k]<=B[k]?'lt':''}">${bd('a')}${fmt(A[k])}</div><div class="${B[k]<=A[k]?'lt':''}">${bd('b')}${fmt(B[k])}</div></div></div>`).join('');
+ const mh=MT.map(([t,k])=>{const d=B[k]-A[k],same=Math.abs(d)<.05,la=!same&&d>0,lb=!same&&d<0,cell=(x,v,lt)=>`<div class="${lt||same?'lt':''}"><div class="cmv1">${bd(x)}<span>${fmt(v)}</span>${lt?`<span class="cmfe" aria-hidden="true">${FSV}</span>`:''}</div>${lt?`<div class="cmsub">${fmt(Math.abs(d))} lighter</div>`:''}</div>`;
+ return `<div class="cmm"><div class="row" style="margin:0 0 6px"><b class="cml">${t}</b>${same?'<span class="mut" style="font-size:13px">Same</span>':''}</div><div class="cmv">${cell('a',A[k],la)}${cell('b',B[k],lb)}</div></div>`}).join('');
  const ks=[...new Set([...Object.keys(A.ct),...Object.keys(B.ct)])].filter(k=>(A.ct[k]||0)+(B.ct[k]||0)>0).sort((x,y)=>Math.abs((B.ct[y]||0)-(A.ct[y]||0))-Math.abs((B.ct[x]||0)-(A.ct[x]||0)));
  const mx=Math.max(1,...ks.map(k=>Math.max(A.ct[k]||0,B.ct[k]||0)));
  const bar=(v,k)=>`<div class="cmbar"><span><i class="${k}" style="width:${v/mx*100}%"></i></span><em>${v?cw(v):'\u2013'}</em></div>`;
