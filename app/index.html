@@ -420,7 +420,13 @@ button.lnk::after,button.lnk::before{display:none}
 .wsp i.b{background:#9cc3d9}
 .wsn{font:500 14px Barlow,sans-serif;color:var(--ok)}
 .wsn.m{color:var(--mut)}
-.wgr{display:grid;grid-template-columns:96px 1fr 1fr;gap:10px 8px;align-items:center;margin-top:13px;padding-top:13px;border-top:1px solid var(--line)}
+.wgr{margin-top:13px;padding-top:13px;border-top:1px solid var(--line)}
+.wst{margin:0 0 12px}
+.wst:last-child{margin:0}
+.wst .cml{margin:0 0 4px}
+.wc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wpn{font:600 14px Barlow,sans-serif;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.wtp .cmfe{flex:none}
 .wv{font:500 14px Barlow,sans-serif;color:var(--mut);white-space:nowrap}
 .wv.lt{font-weight:700;color:var(--ink)}
 .cmlg{display:flex;justify-content:space-between;align-items:center;gap:8px;font:500 13px Barlow,sans-serif;margin:2px 0 6px}
@@ -1033,9 +1039,9 @@ function cmp(){const O=S.act?['trip',...S.order]:S.order;
  const dif=(a,b)=>{const d=b-a;return Math.abs(d)<.05?'<span class="mut" style="font-size:13px">Same</span>':`<span class="cmd">${bd(d<0?'b':'a')} ${fmt(Math.abs(d))} lighter</span>`};
  const MT=[['Base Weight','b'],['Total Pack','carry'],['Worn','w'],['Consumables','c']];
  const d0=B.b-A.b,sm0=Math.abs(d0)<.05,la0=!sm0&&d0>0,lb0=!sm0&&d0<0,pa0=A.b+B.b>0?Math.min(.85,Math.max(.15,A.b/(A.b+B.b))):.5,fa0=Math.round(pa0*100);
- const big=(x,v,lt)=>`<div class="wbg${lt||sm0?' lt':''}"><div class="wtp">${bd(x)}${lt?`<span class="cmfe" aria-hidden="true">${FSV}</span>`:''}</div><div class="wbn">${fmt(v)}</div></div>`;
- const wr=[['Total Pack','carry'],['Worn','w'],['Consumables','c']].map(([t,k])=>{const d=B[k]-A[k],s=Math.abs(d)<.05;return `<span class="cml">${t}</span><span class="wv${s||d>0?' lt':''}">${fmt(A[k])}</span><span class="wv${s||d<0?' lt':''}">${fmt(B[k])}</span>`}).join('');
- const mh=`<div class="cml">Base Weight</div><div class="wbr">${big('a',A.b,la0)}${big('b',B.b,lb0)}</div><div class="wsp"><i class="a" style="flex:${fa0}"></i><i class="b" style="flex:${100-fa0}"></i></div><div class="wsn${sm0?' m':''}">${sm0?'Both packs have the same base weight':esc(cpn(la0?CMP.a:CMP.b))+' is '+fmt(Math.abs(d0))+' lighter'}</div><div class="wgr"><span></span>${bd('a')}${bd('b')}${wr}</div>`;
+ const big=(x,v,lt)=>`<div class="wbg${lt||sm0?' lt':''}"><div class="wtp">${bd(x)}<span class="wpn">${esc(cpn(CMP[x]))}</span>${lt?`<span class="cmfe" aria-hidden="true">${FSV}</span>`:''}</div><div class="wbn">${fmt(v)}</div></div>`;
+ const wr=[['Total Pack','carry'],['Worn','w'],['Consumables','c']].map(([t,k])=>{const d=B[k]-A[k],s=Math.abs(d)<.05;return `<div class="wst"><div class="cml">${t}</div><div class="wc"><span class="wv${s||d>0?' lt':''}">${fmt(A[k])}</span><span class="wv${s||d<0?' lt':''}">${fmt(B[k])}</span></div></div>`}).join('');
+ const mh=`<div class="cml">Base Weight</div><div class="wbr">${big('a',A.b,la0)}${big('b',B.b,lb0)}</div><div class="wsp"><i class="a" style="flex:${fa0}"></i><i class="b" style="flex:${100-fa0}"></i></div><div class="wsn${sm0?' m':''}">${sm0?'Both packs have the same base weight':esc(cpn(la0?CMP.a:CMP.b))+' is '+fmt(Math.abs(d0))+' lighter'}</div><div class="wgr">${wr}</div>`;
  const ks=[...new Set([...Object.keys(A.ct),...Object.keys(B.ct)])].filter(k=>(A.ct[k]||0)+(B.ct[k]||0)>0).sort((x,y)=>Math.abs((B.ct[y]||0)-(A.ct[y]||0))-Math.abs((B.ct[x]||0)-(A.ct[x]||0)));
  const mx=Math.max(1,...ks.map(k=>Math.max(A.ct[k]||0,B.ct[k]||0)));
  const bar=(v,k)=>`<div class="cmbar"><span><i class="${k}" style="width:${v/mx*100}%"></i></span><em>${v?cw(v):'\u2013'}</em></div>`;
