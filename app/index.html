@@ -410,6 +410,35 @@ button.lnk::after,button.lnk::before{display:none}
 .cml{font:700 12px/1.2 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
 .cmd{display:inline-flex;align-items:center;gap:6px;font:600 13px Barlow,sans-serif;color:var(--ink)}
 .cmx{font:600 13px Barlow,sans-serif;color:var(--mut);white-space:nowrap}
+.wbr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 0}
+.wtp{display:flex;align-items:center;gap:6px;min-height:18px}
+.wbn{font:700 24px/1 'Barlow Condensed',Barlow,sans-serif;color:var(--mut);margin-top:6px}
+.wbg.lt .wbn{color:var(--ink)}
+.wsp{display:flex;gap:3px;margin:13px 0 8px}
+.wsp i{display:block;height:10px}
+.wsp i.a{background:#f6bf96}
+.wsp i.b{background:#9cc3d9}
+.wsn{font:500 14px Barlow,sans-serif;color:var(--ok)}
+.wsn.m{color:var(--mut)}
+.wgr{display:grid;grid-template-columns:96px 1fr 1fr;gap:10px 8px;align-items:center;margin-top:13px;padding-top:13px;border-top:1px solid var(--line)}
+.wv{font:500 14px Barlow,sans-serif;color:var(--mut);white-space:nowrap}
+.wv.lt{font-weight:700;color:var(--ink)}
+.cmlg{display:flex;justify-content:space-between;align-items:center;gap:8px;font:500 13px Barlow,sans-serif;margin:2px 0 6px}
+.cmlg>span{display:flex;align-items:center;gap:6px;min-width:0}
+.cmlg>span>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmf{display:block;width:100%;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;text-align:left;clip-path:none;cursor:pointer}
+.cmf::after{display:none}
+.cmfn{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;margin:0 0 4px}
+.cmfn em{font:600 12px Barlow,sans-serif;font-style:normal;color:var(--mut)}
+.cmfn em:last-child{text-align:right}
+.cmft{display:inline-flex;align-items:center;gap:3px;font:700 11px Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.cmfb{display:grid;grid-template-columns:1fr 1fr}
+.cmfh{display:flex;height:18px;box-sizing:border-box;padding:2px;border:1px solid var(--line)}
+.cmfh.l{justify-content:flex-end;border-right:1.5px solid var(--tk)}
+.cmfh.r{border-left:0}
+.cmfh i{display:block;height:100%;min-width:2px}
+.cmfh i.a{background:#f6bf96}
+.cmfh i.b{background:#9cc3d9}
 .cmm{padding:12px 0;border-top:1px solid var(--line)}.cmm:first-of-type{border-top:0;padding-top:8px}
 .cmv{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}.cmv>div{display:block;font:500 15px Barlow,sans-serif;color:var(--mut)}
 .cmv1{display:flex;align-items:center;gap:7px}
@@ -1000,12 +1029,15 @@ function cmp(){const O=S.act?['trip',...S.order]:S.order;
  const chips=k=>`<div class="cmsel ${k}"><span class="cmbig ${k}">${k.toUpperCase()}</span><select data-cmpsel="${k}">${O.map(p=>`<option value="${p}"${CMP[k]===p?' selected':''}>${esc(cpn(p))}</option>`).join('')}</select></div>`;
  const dif=(a,b)=>{const d=b-a;return Math.abs(d)<.05?'<span class="mut" style="font-size:13px">Same</span>':`<span class="cmd">${bd(d<0?'b':'a')} ${fmt(Math.abs(d))} lighter</span>`};
  const MT=[['Base Weight','b'],['Total Pack','carry'],['Worn','w'],['Consumables','c']];
- const mh=MT.map(([t,k])=>{const d=B[k]-A[k],same=Math.abs(d)<.05,la=!same&&d>0,lb=!same&&d<0,cell=(x,v,lt)=>`<div class="${lt||same?'lt':''}"><div class="cmv1">${bd(x)}<span>${fmt(v)}</span>${lt?`<span class="cmfe" aria-hidden="true">${FSV}</span>`:''}</div>${lt?`<div class="cmsub">${fmt(Math.abs(d))} lighter</div>`:''}</div>`;
- return `<div class="cmm"><div class="row" style="margin:0 0 6px"><b class="cml">${t}</b>${same?'<span class="mut" style="font-size:13px">Same</span>':''}</div><div class="cmv">${cell('a',A[k],la)}${cell('b',B[k],lb)}</div></div>`}).join('');
+ const d0=B.b-A.b,sm0=Math.abs(d0)<.05,la0=!sm0&&d0>0,lb0=!sm0&&d0<0,pa0=A.b+B.b>0?Math.min(.85,Math.max(.15,A.b/(A.b+B.b))):.5,fa0=Math.round(pa0*100);
+ const big=(x,v,lt)=>`<div class="wbg${lt||sm0?' lt':''}"><div class="wtp">${bd(x)}${lt?`<span class="cmfe" aria-hidden="true">${FSV}</span>`:''}</div><div class="wbn">${fmt(v)}</div></div>`;
+ const wr=[['Total Pack','carry'],['Worn','w'],['Consumables','c']].map(([t,k])=>{const d=B[k]-A[k],s=Math.abs(d)<.05;return `<span class="cml">${t}</span><span class="wv${s||d>0?' lt':''}">${fmt(A[k])}</span><span class="wv${s||d<0?' lt':''}">${fmt(B[k])}</span>`}).join('');
+ const mh=`<div class="cml">Base Weight</div><div class="wbr">${big('a',A.b,la0)}${big('b',B.b,lb0)}</div><div class="wsp"><i class="a" style="flex:${fa0}"></i><i class="b" style="flex:${100-fa0}"></i></div><div class="wsn${sm0?' m':''}">${sm0?'Both packs have the same base weight':esc(cpn(la0?CMP.a:CMP.b))+' is '+fmt(Math.abs(d0))+' lighter'}</div><div class="wgr"><span></span>${bd('a')}${bd('b')}${wr}</div>`;
  const ks=[...new Set([...Object.keys(A.ct),...Object.keys(B.ct)])].filter(k=>(A.ct[k]||0)+(B.ct[k]||0)>0).sort((x,y)=>Math.abs((B.ct[y]||0)-(A.ct[y]||0))-Math.abs((B.ct[x]||0)-(A.ct[x]||0)));
  const mx=Math.max(1,...ks.map(k=>Math.max(A.ct[k]||0,B.ct[k]||0)));
  const bar=(v,k)=>`<div class="cmbar"><span><i class="${k}" style="width:${v/mx*100}%"></i></span><em>${v?cw(v):'\u2013'}</em></div>`;
- const kh=ks.map(k=>{const a=A.ct[k]||0,b=B.ct[k]||0,d=b-a,nm=k.slice(k.indexOf('|')+1),ex=CMPX.has(k);return `<div class="cmk"><button class="cmkh" data-cmpx="${esc(k)}" aria-expanded="${ex}"><span class="row cn2" style="justify-content:flex-start;gap:5px;min-width:0;flex:1"><i class="dot" style="--c:${colk(k.split('|')[0],nm)}"></i><span>${esc(nm)}</span></span><span class="cmx">${Math.abs(d)<.05?'Same':(d<0?'\u2212':'+')+cw(Math.abs(d))}</span><svg class="cmq${ex?' o':''}" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>${bar(a,'a')}${bar(b,'b')}${ex?cmpPanel(k,A,B):''}</div>`}).join('');
+ const kh=ks.map(k=>{const a=A.ct[k]||0,b=B.ct[k]||0,nm=k.slice(k.indexOf('|')+1),ex=CMPX.has(k);return `<div class="cmk"><button class="cmf" data-cmpx="${esc(k)}" aria-expanded="${ex}"><span class="cmfn"><em>${a?cw(a):'\u2013'}</em><span class="cmft">${esc(nm)}<svg class="cmq${ex?' o':''}" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span><em>${b?cw(b):'\u2013'}</em></span><span class="cmfb"><span class="cmfh l"><i class="a" style="width:${a/mx*100}%"></i></span><span class="cmfh r"><i class="b" style="width:${b/mx*100}%"></i></span></span></button>${ex?cmpPanel(k,A,B):''}</div>`}).join('');
+ const lg=`<div class="cmlg"><span>${bd('a')}<span>${esc(cpn(CMP.a))}</span></span><span><span>${esc(cpn(CMP.b))}</span>${bd('b')}</span></div>`;
  const oa=A.its.filter(i=>!inP(i,CMP.b)),ob=B.its.filter(i=>!inP(i,CMP.a)),qd=A.its.filter(i=>inP(i,CMP.b)&&qp(i,CMP.a)!==qp(i,CMP.b));
  const row=(i,p)=>{const q=qp(i,p);return `<div class="cmi"><span>${esc(i.name||'Unnamed')}${q!==1?` <small>\u00d7 ${q}</small>`:''}</span><b>${cw(gp(i,p))}</b></div>`};
  const lst=(its,p,k)=>{if(!its.length)return '';const t=its.reduce((s,i)=>s+gp(i,p),0);return `<div class="cms"><div class="row" style="margin:0 0 6px"><span class="row" style="gap:6px;justify-content:flex-start;min-width:0">${bd(k)}<b class="cml">Only in ${esc(cpn(p))}</b></span><span class="cmx">${cw(t)}</span></div>${its.slice().sort((x,y)=>gp(y,p)-gp(x,p)).map(i=>row(i,p)).join('')}</div>`};
@@ -1013,7 +1045,7 @@ function cmp(){const O=S.act?['trip',...S.order]:S.order;
  const df=lst(oa,CMP.a,'a')+lst(ob,CMP.b,'b')+qh;
  return hd+`<div class="cmw"><div class="cmt">Select Packs</div><div class="cmsr">${chips('a')}${chips('b')}</div></div>
  <div class="card"><h2 style="display:flex;align-items:center;gap:8px"><b class="ti" style="background:#f3dc7a">${ic('gear',15)}</b>Weight</h2>${mh}</div>
- <div class="card"><h2 style="display:flex;align-items:center;gap:8px"><b class="ti" style="background:#9fb8a0">${ic('chart',15)}</b>By Category</h2><div class="mut" style="font-size:12px;margin:2px 0 8px">Tap a category to compare individual items.</div>${kh||'<div class="mut">Check items in the Vault to add them to a pack.</div>'}</div>
+ <div class="card"><h2 style="display:flex;align-items:center;gap:8px"><b class="ti" style="background:#9fb8a0">${ic('chart',15)}</b>By Category</h2><div class="mut" style="font-size:12px;margin:2px 0 8px">Tap a category to compare individual items.</div>${kh?lg:''}${kh||'<div class="mut">Check items in the Vault to add them to a pack.</div>'}</div>
  <div class="card"><h2 style="display:flex;align-items:center;gap:8px"><b class="ti" style="background:#f0907a">${ic('cache',15)}</b>What\u2019s Different</h2>${df||'<div class="mut" style="margin-top:6px">These two packs hold the same gear.</div>'}</div>`}
 function meals(){const m=mpM(),ds=mpDays(),n=ds.length;if(MD>=n)MD=n-1;if(MD<0)MD=0;const d=ds[MD],u=imp()?'mi':'km',un=mpFood().filter(i=>mpUsed(i.id)>0),dt=mpDate(MD),cals=(+S.bio.cal||0);
  return `<div style="margin:0 2px 8px"><button class="lnk" data-tab="trip">\u2190 Back to Trip</button></div>
