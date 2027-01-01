@@ -432,10 +432,13 @@ button.lnk::after,button.lnk::before{display:none}
 .cmfn em{font:600 12px Barlow,sans-serif;font-style:normal;color:var(--mut)}
 .cmfn em:last-child{text-align:right}
 .cmft{display:inline-flex;align-items:center;gap:3px;font:700 11px Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
-.cmfb{display:grid;grid-template-columns:1fr 1fr}
-.cmfh{display:flex;height:18px;box-sizing:border-box;padding:2px;border:1px solid var(--line)}
-.cmfh.l{justify-content:flex-end;border-right:1.5px solid var(--tk)}
-.cmfh.r{border-left:0}
+.cmfb{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.cmfh{display:flex;height:10px;background:var(--bg)}
+.cmfh.l{justify-content:flex-end}
+.cmtw{display:flex;justify-content:center}
+.cmtab{width:44px;height:16px;padding:0;margin:2px 0 0;border:0;background:var(--bg);display:grid;place-items:center;color:var(--mut);clip-path:polygon(0 0,100% 0,100% 55%,calc(100% - 7px) 100%,7px 100%,0 55%);cursor:pointer}
+.cmtab::after{display:none}
+.cmtab.o{background:var(--line);margin-top:10px}
 .cmfh i{display:block;height:100%;min-width:2px}
 .cmfh i.a{background:#f6bf96}
 .cmfh i.b{background:#9cc3d9}
@@ -445,7 +448,7 @@ button.lnk::after,button.lnk::before{display:none}
 .cmsub{margin:3px 0 0 27px;font:500 12px Barlow,sans-serif;color:var(--mut)}
 .cmfe{display:inline-flex;color:var(--ok)}
 .cmfe svg{width:16px;height:16px}.cmv>div.lt{color:var(--ink);font-weight:700}
-.cmk{padding:8px 0;border-top:1px solid var(--line)}.cmk:first-of-type{border-top:0}
+.cmk{padding:0;border-top:0;margin:0 0 8px}
 .cmbar{display:flex;align-items:center;gap:8px;margin:3px 0}.cmbar>span{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.cmbar i{display:block;height:100%;border-radius:4px}.cmbar i.a{background:#f6bf96}.cmbar i.b{background:#9cc3d9}.cmbar em{width:64px;text-align:right;font:500 12px Barlow,sans-serif;font-style:normal;color:var(--mut)}
 .cms{padding:10px 0;border-top:1px solid var(--line)}.cms:first-of-type{border-top:0;padding-top:6px}
 .cmi{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font:500 15px Barlow,sans-serif}.cmi span{min-width:0}.cmi small{color:var(--mut)}.cmi b{flex:none;font-weight:600;color:var(--mut);font-size:14px}
@@ -1036,7 +1039,7 @@ function cmp(){const O=S.act?['trip',...S.order]:S.order;
  const ks=[...new Set([...Object.keys(A.ct),...Object.keys(B.ct)])].filter(k=>(A.ct[k]||0)+(B.ct[k]||0)>0).sort((x,y)=>Math.abs((B.ct[y]||0)-(A.ct[y]||0))-Math.abs((B.ct[x]||0)-(A.ct[x]||0)));
  const mx=Math.max(1,...ks.map(k=>Math.max(A.ct[k]||0,B.ct[k]||0)));
  const bar=(v,k)=>`<div class="cmbar"><span><i class="${k}" style="width:${v/mx*100}%"></i></span><em>${v?cw(v):'\u2013'}</em></div>`;
- const kh=ks.map(k=>{const a=A.ct[k]||0,b=B.ct[k]||0,nm=k.slice(k.indexOf('|')+1),ex=CMPX.has(k);return `<div class="cmk"><button class="cmf" data-cmpx="${esc(k)}" aria-expanded="${ex}"><span class="cmfn"><em>${a?cw(a):'\u2013'}</em><span class="cmft">${esc(nm)}<svg class="cmq${ex?' o':''}" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span><em>${b?cw(b):'\u2013'}</em></span><span class="cmfb"><span class="cmfh l"><i class="a" style="width:${a/mx*100}%"></i></span><span class="cmfh r"><i class="b" style="width:${b/mx*100}%"></i></span></span></button>${ex?cmpPanel(k,A,B):''}</div>`}).join('');
+ const kh=ks.map(k=>{const a=A.ct[k]||0,b=B.ct[k]||0,nm=k.slice(k.indexOf('|')+1),ex=CMPX.has(k);return `<div class="cmk"><button class="cmf" data-cmpx="${esc(k)}" aria-expanded="${ex}"><span class="cmfn"><em>${a?cw(a):'\u2013'}</em><span class="cmft">${esc(nm)}</span><em>${b?cw(b):'\u2013'}</em></span><span class="cmfb"><span class="cmfh l"><i class="a" style="width:${a/mx*100}%"></i></span><span class="cmfh r"><i class="b" style="width:${b/mx*100}%"></i></span></span></button>${ex?cmpPanel(k,A,B):''}<div class="cmtw"><button class="cmtab${ex?' o':''}" data-cmpx="${esc(k)}" tabindex="-1" aria-hidden="true"><svg class="cmq${ex?' o':''}" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div></div>`}).join('');
  const lg=`<div class="cmlg"><span>${bd('a')}<span>${esc(cpn(CMP.a))}</span></span><span><span>${esc(cpn(CMP.b))}</span>${bd('b')}</span></div>`;
  const oa=A.its.filter(i=>!inP(i,CMP.b)),ob=B.its.filter(i=>!inP(i,CMP.a)),qd=A.its.filter(i=>inP(i,CMP.b)&&qp(i,CMP.a)!==qp(i,CMP.b));
  const row=(i,p)=>{const q=qp(i,p);return `<div class="cmi"><span>${esc(i.name||'Unnamed')}${q!==1?` <small>\u00d7 ${q}</small>`:''}</span><b>${cw(gp(i,p))}</b></div>`};
