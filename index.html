@@ -67,6 +67,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px 
 section{padding:56px 0 0}
 .brk{display:flex;align-items:center;gap:12px;margin:0 0 20px;font:700 15px/1 var(--fd);letter-spacing:.2em;color:var(--mut);text-transform:uppercase}
 .brk::before{content:"";flex:none;width:28px;border-top:1.5px solid var(--tk)}
+.brk.ctr::before{flex:1;width:auto}
 .brk::after{content:"";flex:1;border-top:1.5px solid var(--tk)}
 .lead{font-size:19px;color:var(--mut);max-width:60ch}
 /* hero */
@@ -200,7 +201,7 @@ footer{padding:22px 20px 40px;text-align:center;font-size:13px;color:var(--mut)}
 <main id="top" class="wrap">
 
 <section class="hero" aria-labelledby="h">
- <div class="brk">ULTRALIGHT BACKPACKING TRACKER</div>
+ <div class="brk ctr">ULTRALIGHT BACKPACKING TRACKER</div>
  <h1 id="h">Built for hikers who obsess over <span>every ounce and gram.</span></h1>
  <p class="lead">Welcome to Baseweight, the phone app that turns your gear closet into a highly detailed repository of precise information. Log everything you own, weigh each item once, check gear into this trip's pack, and see your base weight, worn weight, and consumables update in real time!</p>
  <form class="join" id="join" novalidate>
@@ -222,7 +223,6 @@ footer{padding:22px 20px 40px;text-align:center;font-size:13px;color:var(--mut)}
   </div>
   <div class="sctl"><button type="button" id="sprev" aria-label="Previous screenshot">‹</button><span id="sdots" aria-hidden="true"></span><button type="button" id="snext" aria-label="Next screenshot">›</button></div>
  </div>
- <p class="fine" style="margin-top:14px"><b>START WITH A FEW EXAMPLES.</b> Baseweight comes with a small starter set so you can see how it all works. Delete it and add your own gear in minutes.</p>
 </section>
 
 <section aria-labelledby="h-what">
