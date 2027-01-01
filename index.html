@@ -80,9 +80,10 @@ section{padding:56px 0 0}
 .join input:focus{outline:2px solid var(--ink);outline-offset:1px}
 .join input[aria-invalid=true]{border-color:#c2452d}
 .shots{margin-top:16px}
-.strack{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 6px;-webkit-overflow-scrolling:touch}
+.strack{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px 14px 26px;margin:-10px -14px -20px;scroll-padding:0 14px;-webkit-overflow-scrolling:touch}
 .strack::-webkit-scrollbar{display:none}
 .shot{flex:0 0 min(64vw,250px);margin:0;scroll-snap-align:start}
+.shot .sh{display:block;filter:drop-shadow(0 10px 16px rgba(42,42,38,.22)) drop-shadow(0 2px 4px rgba(42,42,38,.16))}
 .shot .fr{display:block;padding:1px;background:var(--tk);--ch:14px;clip-path:polygon(var(--ch) 0,100% 0,100% calc(100% - var(--ch)),calc(100% - var(--ch)) 100%,0 100%,0 var(--ch))}
 .shot img{display:block;width:100%;height:auto;--ch:13.4px;clip-path:polygon(var(--ch) 0,100% 0,100% calc(100% - var(--ch)),calc(100% - var(--ch)) 100%,0 100%,0 var(--ch))}
 .shot figcaption{margin-top:10px;font-size:14px;line-height:1.3;color:var(--mut)}
@@ -211,13 +212,13 @@ footer{padding:22px 20px 40px;text-align:center;font-size:13px;color:var(--mut)}
  <div class="brk" style="margin-top:34px">See it in action</div>
  <div class="shots" aria-label="Baseweight app screenshots">
   <div class="strack" id="strack" tabindex="0">
-   <figure class="shot"><span class="fr"><img src="/shots/base.jpg" width="540" height="1170" alt="Baseweight Base screen" loading="lazy" decoding="async"></span><figcaption><b>Base</b>Your base weight, total pack and category breakdown in one place.</figcaption></figure>
-   <figure class="shot"><span class="fr"><img src="/shots/vault.jpg" width="540" height="1170" alt="Baseweight The Vault screen" loading="lazy" decoding="async"></span><figcaption><b>The Vault</b>Your whole gear library. Check what is coming on this trip.</figcaption></figure>
-   <figure class="shot"><span class="fr"><img src="/shots/cache.jpg" width="540" height="1170" alt="Baseweight The Cache screen" loading="lazy" decoding="async"></span><figcaption><b>The Cache</b>Food and fuel with calories, fuel left and stock on hand.</figcaption></figure>
-   <figure class="shot"><span class="fr"><img src="/shots/trip.jpg" width="540" height="1170" alt="Baseweight Trip planner screen" loading="lazy" decoding="async"></span><figcaption><b>Trip planner</b>Plan where, when and who. Share the plan with anyone.</figcaption></figure>
-   <figure class="shot"><span class="fr"><img src="/shots/meals.jpg" width="540" height="1168" alt="Baseweight Meal planner screen" loading="lazy" decoding="async"></span><figcaption><b>Meal planner</b>Plan every day's meals, track calories and estimate fuel for hot meals.</figcaption></figure>
-   <figure class="shot"><span class="fr"><img src="/shots/compare.jpg" width="540" height="1168" alt="Baseweight Compare packs screen" loading="lazy" decoding="async"></span><figcaption><b>Compare packs</b>Put two packs side by side and see exactly what is different.</figcaption></figure>
-   <figure class="shot"><span class="fr"><img src="/shots/categories.jpg" width="540" height="1168" alt="Baseweight weight by category screen" loading="lazy" decoding="async"></span><figcaption><b>Weight by category</b>See exactly where your weight goes, for base weight and total pack.</figcaption></figure>
+   <figure class="shot"><span class="sh"><span class="fr"><img src="/shots/base.jpg" width="540" height="1246" alt="Baseweight Base screen" loading="lazy" decoding="async"></span></span><figcaption><b>Base</b>Your base weight, total pack and category breakdown in one place.</figcaption></figure>
+   <figure class="shot"><span class="sh"><span class="fr"><img src="/shots/vault.jpg" width="540" height="1246" alt="Baseweight The Vault screen" loading="lazy" decoding="async"></span></span><figcaption><b>The Vault</b>Your whole gear library. Check what is coming on this trip.</figcaption></figure>
+   <figure class="shot"><span class="sh"><span class="fr"><img src="/shots/cache.jpg" width="540" height="1246" alt="Baseweight The Cache screen" loading="lazy" decoding="async"></span></span><figcaption><b>The Cache</b>Food and fuel with calories, fuel left and stock on hand.</figcaption></figure>
+   <figure class="shot"><span class="sh"><span class="fr"><img src="/shots/trip.jpg" width="540" height="1246" alt="Baseweight Trip planner screen" loading="lazy" decoding="async"></span></span><figcaption><b>Trip planner</b>Plan where, when and who. Share the plan with anyone.</figcaption></figure>
+   <figure class="shot"><span class="sh"><span class="fr"><img src="/shots/meals.jpg" width="540" height="1246" alt="Baseweight Meal planner screen" loading="lazy" decoding="async"></span></span><figcaption><b>Meal planner</b>Plan every day's meals, track calories and estimate fuel for hot meals.</figcaption></figure>
+   <figure class="shot"><span class="sh"><span class="fr"><img src="/shots/compare.jpg" width="540" height="1246" alt="Baseweight Compare packs screen" loading="lazy" decoding="async"></span></span><figcaption><b>Compare packs</b>Put two packs side by side and see exactly what is different.</figcaption></figure>
+   <figure class="shot"><span class="sh"><span class="fr"><img src="/shots/categories.jpg" width="540" height="1246" alt="Baseweight weight by category screen" loading="lazy" decoding="async"></span></span><figcaption><b>Weight by category</b>See exactly where your weight goes, for base weight and total pack.</figcaption></figure>
   </div>
   <div class="sctl"><button type="button" id="sprev" aria-label="Previous screenshot">‹</button><span id="sdots" aria-hidden="true"></span><button type="button" id="snext" aria-label="Next screenshot">›</button></div>
  </div>
